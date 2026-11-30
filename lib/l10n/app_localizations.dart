@@ -1376,6 +1376,54 @@ abstract class AppLocalizations {
   /// **'النسخ الاحتياطي والاستعادة'**
   String get backupAndRestore;
 
+  /// No description provided for @automaticDailyBackup.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسخ الاحتياطي اليومي التلقائي'**
+  String get automaticDailyBackup;
+
+  /// No description provided for @automaticDailyBackupSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ نسخة يومية في مجلد تختاره'**
+  String get automaticDailyBackupSubtitle;
+
+  /// No description provided for @automaticBackupFolder.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجلد النسخ الاحتياطية'**
+  String get automaticBackupFolder;
+
+  /// No description provided for @automaticBackupChooseFolder.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مجلدًا'**
+  String get automaticBackupChooseFolder;
+
+  /// No description provided for @automaticBackupLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأقصى للنسخ المحفوظة'**
+  String get automaticBackupLimit;
+
+  /// No description provided for @automaticBackupKeepCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, one{الاحتفاظ بنسخة واحدة} two{الاحتفاظ بنسختين} few{الاحتفاظ بـ {count} نسخ} other{الاحتفاظ بـ {count} نسخة}}'**
+  String automaticBackupKeepCount(int count);
+
+  /// No description provided for @automaticBackupInvalidLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل عددًا صحيحًا أكبر من صفر'**
+  String get automaticBackupInvalidLimit;
+
+  /// No description provided for @automaticBackupSettingsError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحديث إعدادات النسخ الاحتياطي التلقائي'**
+  String get automaticBackupSettingsError;
+
   /// Label for creating a backup
   ///
   /// In ar, this message translates to:

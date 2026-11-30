@@ -1229,6 +1229,22 @@
     "description": "Backup & Restore section title"
   },
 
+  "automaticDailyBackup": "Automatic daily backup",
+  "automaticDailyBackupSubtitle": "Save a daily copy in a folder you choose",
+  "automaticBackupFolder": "Backup folder",
+  "automaticBackupChooseFolder": "Choose a folder",
+  "automaticBackupLimit": "Maximum backups to keep",
+  "automaticBackupKeepCount": "{count, plural, one{Keep 1 backup} other{Keep {count} backups}}",
+  "automaticBackupInvalidLimit": "Enter a whole number greater than zero",
+  "automaticBackupSettingsError": "Could not update automatic backup settings",
+  "@automaticBackupKeepCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
   "createBackup": "Create Backup",
   "@createBackup": {
     "description": "Label for creating a backup"

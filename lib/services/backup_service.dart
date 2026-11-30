@@ -1,14 +1,13 @@
 // lib/services/backup_service.dart
 
 import 'dart:io';
+import 'package:automatic_backup_android/automatic_backup_android.dart';
 import 'package:baly_groceries_tracker/services/workmanager_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
-import 'package:sqflite/sqflite.dart';
 import 'package:baly_groceries_tracker/services/storage_service.dart';
-
 
 /// The single source of truth for SharedPreferences keys included in database
 /// backups. Add a key here only when that setting should be backed up/restored.
@@ -21,96 +20,69 @@ const backupPreferenceKeys = <String>[
 ];
 
 class BackupService {
-  static const String _dbName = 'baly_groceries_tracker.db';
+  static String snapshotPath(Directory directory) =>
+      p.join(directory.path, 'backup.db');
 
-  /// Creates a backup of the database file using the system file picker.
-  /// Shows a Save dialog with a timestamped filename.
-  /// Throws [BackupException] on failure.
-  static Future<void> runBackup(StorageService storage) async {
-    File? tempBackupFile;
-    bool databaseWasClosed = false;
-
+  static Future<Directory> createSnapshot() async {
+    final cache = await getTemporaryDirectory();
+    final directory = await cache.createTemp('baly_backup_');
     try {
-      // 1. Verify the original database path exists
-      final dbPath = await getDatabasesPath();
-      final dbFile = File(p.join(dbPath, _dbName));
-
-      if (!await dbFile.exists()) {
-        throw const BackupException(BackupErrorType.backupFileNotFound);
+      await AutomaticBackupAndroid.lockDatabase();
+      try {
+        final source = await StorageService.databasePath;
+        if (!await File(source).exists()) {
+          throw const BackupException(BackupErrorType.backupFileNotFound);
+        }
+        await StorageService()
+            .writeBackupSnapshot(snapshotPath(directory), source);
+      } finally {
+        await AutomaticBackupAndroid.unlockDatabase();
       }
+      return directory;
+    } catch (_) {
+      await deleteSnapshot(directory);
+      rethrow;
+    }
+  }
 
-      // 2. Prepare a temporary directory and generate a timestamped backup filename
-      final tempDir = await getTemporaryDirectory();
+  static Future<void> deleteSnapshot(Directory directory) async {
+    try {
+      await directory.delete(recursive: true);
+    } on FileSystemException {
+      // A cache cleanup error should not hide the backup result.
+    }
+  }
+
+  /// Creates a timestamped database backup using the system save dialog.
+  static Future<void> runBackup() async {
+    Directory? directory;
+    try {
+      directory = await createSnapshot();
       final timestamp = DateTime.now()
           .toIso8601String()
           .replaceAll(':', '-')
           .split('.')
           .first;
-      final fileName = 'baly_groceries_tracker_backup_$timestamp.db';
-      tempBackupFile = File(p.join(tempDir.path, fileName));
-
-      // -------------------------------------------------------------
-      // 3. Critical Section (Fast Copy)
-      // -------------------------------------------------------------
-      await storage.preparePreferencesForBackup();
-      await storage.checkpointDatabase();
-
-      // Close the database to prevent file locks or corruption during the copy
-      await storage.closeDatabase();
-      databaseWasClosed = true;
-
-      // Safely copy the database file while it's closed
-      await dbFile.copy(tempBackupFile.path);
-
-      // Immediately reopen the database to resume normal app operation
-      await storage.reopenDatabase();
-      databaseWasClosed = false;
-      // -------------------------------------------------------------
-
-      // 4. Open the system save dialog using the temporary file instead of the live database
-      final params = SaveFileDialogParams(
-        sourceFilePath: tempBackupFile.path,
-        fileName: fileName,
-        mimeTypesFilter: ['application/x-sqlite3'],
+      final filePath = await FlutterFileDialog.saveFile(
+        params: SaveFileDialogParams(
+          sourceFilePath: snapshotPath(directory),
+          fileName: 'baly_groceries_tracker_backup_$timestamp.db',
+          mimeTypesFilter: ['application/x-sqlite3'],
+        ),
       );
-
-      final filePath = await FlutterFileDialog.saveFile(params: params);
-
       if (filePath == null) {
         throw const BackupException(BackupErrorType.backupCancelled);
       }
     } on BackupException {
       rethrow;
-    } on PlatformException catch (e) {
+    } catch (error) {
       throw BackupException(
         BackupErrorType.backupSaveError,
-        details: e.message,
-        cause: e,
-      );
-    } catch (e) {
-      throw BackupException(
-        BackupErrorType.backupSaveError,
-        details: e.toString(),
-        cause: e,
+        details: error.toString(),
+        cause: error,
       );
     } finally {
-      // Ensure the database is reopened if an error occurred during the copy process
-      if (databaseWasClosed) {
-        try {
-          await storage.reopenDatabase();
-        } catch (_) {
-          // Swallow reopen error to avoid masking the original exception.
-        }
-      }
-
-      // System Cleanup: Delete the temporary file after saving is complete or if it was cancelled
-      if (tempBackupFile != null && await tempBackupFile.exists()) {
-        try {
-          await tempBackupFile.delete();
-        } catch (_) {
-          // Swallow deletion errors
-        }
-      }
+      if (directory != null) await deleteSnapshot(directory);
     }
   }
 
@@ -127,6 +99,7 @@ class BackupService {
   /// Throws [BackupException] on failure or cancellation.
   static Future<void> runRestore(StorageService storage) async {
     bool databaseWasClosed = false;
+    bool databaseLocked = false;
     File? originalDbBackup;
     String? originalWalBackup;
     String? originalShmBackup;
@@ -159,12 +132,13 @@ class BackupService {
       }
 
       // 2. Flush WAL and close the current database to prepare for file replacement
+      await AutomaticBackupAndroid.lockDatabase();
+      databaseLocked = true;
       await storage.checkpointDatabase();
       await storage.closeDatabase();
       databaseWasClosed = true;
 
-      final dbPath = await getDatabasesPath();
-      final targetPath = p.join(dbPath, _dbName);
+      final targetPath = await StorageService.databasePath;
       final targetFile = File(targetPath);
       final walFile = File('$targetPath-wal');
       final shmFile = File('$targetPath-shm');
@@ -203,7 +177,6 @@ class BackupService {
 
       // 7. Update the daily task schedule after restoring preferences
       await WorkmanagerService.updateDailyTaskSchedule();
-
     } on BackupException {
       await _rollbackRestore(
         storage,
@@ -239,6 +212,8 @@ class BackupService {
         details: e.toString(),
         cause: e,
       );
+    } finally {
+      if (databaseLocked) await AutomaticBackupAndroid.unlockDatabase();
     }
   }
 
@@ -255,8 +230,7 @@ class BackupService {
   ) async {
     if (originalDbBackup != null) {
       try {
-        final dbPath = await getDatabasesPath();
-        final targetPath = p.join(dbPath, _dbName);
+        final targetPath = await StorageService.databasePath;
 
         // Delete the partially restored or failed file if it exists
         await _deleteIfExists(File(targetPath));

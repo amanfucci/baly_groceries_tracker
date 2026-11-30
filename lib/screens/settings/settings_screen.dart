@@ -47,8 +47,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _handleBackup() async {
     setState(() => _isProcessing = true);
     try {
-      final storage = ref.read(storageServiceProvider);
-      await BackupService.runBackup(storage);
+      await BackupService.runBackup();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.loc.backupSuccess)),

@@ -742,6 +742,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupAndRestore => 'Backup & Restore';
 
   @override
+  String get automaticDailyBackup => 'Automatic daily backup';
+
+  @override
+  String get automaticDailyBackupSubtitle =>
+      'Save a daily copy in a folder you choose';
+
+  @override
+  String get automaticBackupFolder => 'Backup folder';
+
+  @override
+  String get automaticBackupChooseFolder => 'Choose a folder';
+
+  @override
+  String get automaticBackupLimit => 'Maximum backups to keep';
+
+  @override
+  String automaticBackupKeepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Keep $count backups',
+      one: 'Keep 1 backup',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get automaticBackupInvalidLimit =>
+      'Enter a whole number greater than zero';
+
+  @override
+  String get automaticBackupSettingsError =>
+      'Could not update automatic backup settings';
+
+  @override
   String get createBackup => 'Create Backup';
 
   @override

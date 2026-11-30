@@ -37,14 +37,14 @@ class StorageService {
     _db = await _openMainDatabase();
   }
 
+  static Future<String> get databasePath async =>
+      p.join(await getDatabasesPath(), _dbName);
+
   /// Opens the main database connection for the app.
   /// This is the primary connection used in the main isolate.
   Future<Database> _openMainDatabase() async {
-    final dbPath = await getDatabasesPath();
-    final fullPath = p.join(dbPath, _dbName);
-
     return openDatabase(
-      fullPath,
+      await databasePath,
       version: _dbVersion,
       onCreate: _onCreateDatabase,
       onUpgrade: _onUpgradeDatabase,
@@ -53,11 +53,8 @@ class StorageService {
 
   /// Opens a separate database connection for background operations (e.g., Workmanager).
   Future<Database> _openBackgroundDatabase() async {
-    final dbPath = await getDatabasesPath();
-    final fullPath = p.join(dbPath, _dbName);
-
     return openDatabase(
-      fullPath,
+      await databasePath,
       version: _dbVersion,
       onCreate: _onCreateDatabase,
       onUpgrade: _onUpgradeDatabase,
@@ -178,37 +175,56 @@ class StorageService {
     }
   }
 
-  Future<void> preparePreferencesForBackup() async {
+  /// Copies a consistent view of the live database into a standalone file.
+  /// The temporary database owns the connection and is the only file written.
+  Future<void> writeBackupSnapshot(String destination, String source) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.reload();
-
-    await _database.transaction((txn) async {
-      await txn.execute('''
-        CREATE TABLE IF NOT EXISTS $_settingsBackupTableName (
-          key   TEXT PRIMARY KEY,
-          type  TEXT NOT NULL,
-          value TEXT NOT NULL
-        )
-      ''');
-      await txn.delete(_settingsBackupTableName);
-
-      for (final key in backupPreferenceKeys) {
-        if (!prefs.containsKey(key)) continue;
-
-        final encoded = _encodePreferenceValue(prefs.get(key));
-        if (encoded == null) continue;
-
-        await txn.insert(
-          _settingsBackupTableName,
-          {
-            'key': key,
-            'type': encoded.type,
-            'value': encoded.value,
-          },
-          conflictAlgorithm: ConflictAlgorithm.replace,
+    final db = await openDatabase(
+      destination,
+      version: _dbVersion,
+      onCreate: _onCreateDatabase,
+      singleInstance: false,
+      onConfigure: (db) async {
+        await db.rawQuery('PRAGMA journal_mode = DELETE');
+      },
+    );
+    try {
+      await db.execute('ATTACH DATABASE ? AS live', [source]);
+      await db.transaction((txn) async {
+        for (final table in [
+          _tableName,
+          _shoppingItemsTableName,
+          _itemChangeLogsTableName,
+        ]) {
+          await txn.execute('INSERT INTO main.$table SELECT * FROM live.$table');
+        }
+        await txn.delete('sqlite_sequence');
+        await txn.execute(
+          'INSERT INTO main.sqlite_sequence SELECT * FROM live.sqlite_sequence',
         );
-      }
-    });
+        await _writeBackupPreferences(txn, prefs);
+      });
+    } finally {
+      await db.close();
+    }
+  }
+
+  Future<void> _writeBackupPreferences(
+    Transaction txn,
+    SharedPreferences prefs,
+  ) async {
+    for (final key in backupPreferenceKeys) {
+      if (!prefs.containsKey(key)) continue;
+      final encoded = _encodePreferenceValue(prefs.get(key));
+      if (encoded == null) continue;
+
+      await txn.insert(_settingsBackupTableName, {
+        'key': key,
+        'type': encoded.type,
+        'value': encoded.value,
+      });
+    }
   }
 
   Future<void> restorePreferencesFromBackup() async {

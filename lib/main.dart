@@ -5,6 +5,7 @@ import 'package:baly_groceries_tracker/providers/app_state_provider.dart';
 import 'package:baly_groceries_tracker/providers/items_provider.dart';
 import 'package:baly_groceries_tracker/providers/locale_provider.dart';
 import 'package:baly_groceries_tracker/providers/storage_service_provider.dart';
+import 'package:baly_groceries_tracker/services/automatic_backup_service.dart';
 import 'package:baly_groceries_tracker/services/battery_service.dart';
 import 'package:baly_groceries_tracker/services/workmanager_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,6 +29,14 @@ Future<void> main() async {
 
   await NotificationService.init();
   await WorkmanagerService.init();
+  unawaited(() async {
+    try {
+      final settings = await AutomaticBackupService.loadSettings();
+      if (settings.enabled) await AutomaticBackupService.updateSchedule(true);
+    } catch (error) {
+      debugPrint('Could not schedule automatic backups: $error');
+    }
+  }());
   unawaited(
     storage.runLogRetentionCleanup().catchError((e, st) {
       debugPrint('Log retention cleanup failed: $e');

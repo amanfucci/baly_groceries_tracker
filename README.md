@@ -72,6 +72,14 @@ The app lets you review the change history to see what was modified and when, wi
 
 All your data is stored locally on your device, and the app works fully offline, with the ability to create backups and restore them whenever needed.
 
+### Automatic Daily Backups
+
+1. Open **Settings → Backup & Restore** and turn on **Automatic daily backup**.
+2. Choose a writable destination in the Android folder picker. The app saves each daily `.db` snapshot in a **Baly Groceries Tracker Backups** subfolder.
+3. Use **Maximum backups to keep** to change the default of **7**. After a successful save, the app removes the oldest automatic backups above the limit in that subfolder.
+
+Android may delay a scheduled backup. Choose the folder again if you move it or revoke the app's access. To restore a snapshot, choose **Restore Backup** in the same settings section and select the dated `.db` file.
+
 ### No Ads
 
 The app is completely free of ads, so you can use it without any annoyance or distraction.

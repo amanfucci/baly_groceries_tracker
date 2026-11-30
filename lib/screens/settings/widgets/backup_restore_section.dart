@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import '../../../core/utils/context_extensions.dart';
+import 'automatic_backup_settings.dart';
 import 'backup_restore_tile.dart';
 
 class BackupRestoreSection extends StatelessWidget {
@@ -43,6 +44,8 @@ class BackupRestoreSection extends StatelessWidget {
           isProcessing: isProcessing,
           onTap: onRestore,
         ),
+        const SizedBox(height: 8),
+        AutomaticBackupSettingsTile(isProcessing: isProcessing),
       ],
     );
   }

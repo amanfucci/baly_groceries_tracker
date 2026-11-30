@@ -1229,6 +1229,22 @@
     "description": "Backup & Restore section title"
   },
 
+  "automaticDailyBackup": "النسخ الاحتياطي اليومي التلقائي",
+  "automaticDailyBackupSubtitle": "احفظ نسخة يومية في مجلد تختاره",
+  "automaticBackupFolder": "مجلد النسخ الاحتياطية",
+  "automaticBackupChooseFolder": "اختر مجلدًا",
+  "automaticBackupLimit": "الحد الأقصى للنسخ المحفوظة",
+  "automaticBackupKeepCount": "{count, plural, one{الاحتفاظ بنسخة واحدة} two{الاحتفاظ بنسختين} few{الاحتفاظ بـ {count} نسخ} other{الاحتفاظ بـ {count} نسخة}}",
+  "automaticBackupInvalidLimit": "أدخل عددًا صحيحًا أكبر من صفر",
+  "automaticBackupSettingsError": "تعذّر تحديث إعدادات النسخ الاحتياطي التلقائي",
+  "@automaticBackupKeepCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
   "createBackup": "إنشاء نسخة احتياطية",
   "@createBackup": {
     "description": "Label for creating a backup"

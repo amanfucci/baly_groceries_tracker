@@ -741,6 +741,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupAndRestore => 'النسخ الاحتياطي والاستعادة';
 
   @override
+  String get automaticDailyBackup => 'النسخ الاحتياطي اليومي التلقائي';
+
+  @override
+  String get automaticDailyBackupSubtitle => 'احفظ نسخة يومية في مجلد تختاره';
+
+  @override
+  String get automaticBackupFolder => 'مجلد النسخ الاحتياطية';
+
+  @override
+  String get automaticBackupChooseFolder => 'اختر مجلدًا';
+
+  @override
+  String get automaticBackupLimit => 'الحد الأقصى للنسخ المحفوظة';
+
+  @override
+  String automaticBackupKeepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الاحتفاظ بـ $count نسخة',
+      few: 'الاحتفاظ بـ $count نسخ',
+      two: 'الاحتفاظ بنسختين',
+      one: 'الاحتفاظ بنسخة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get automaticBackupInvalidLimit => 'أدخل عددًا صحيحًا أكبر من صفر';
+
+  @override
+  String get automaticBackupSettingsError =>
+      'تعذّر تحديث إعدادات النسخ الاحتياطي التلقائي';
+
+  @override
   String get createBackup => 'إنشاء نسخة احتياطية';
 
   @override
