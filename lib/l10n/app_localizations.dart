@@ -2233,6 +2233,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'عدم السؤال مجدداً'**
   String get dontAskAgain;
+
+  /// No description provided for @locationLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع'**
+  String get locationLabel;
+
+  /// No description provided for @locationHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: المخزن، الثلاجة، الحمام'**
+  String get locationHint;
+
+  /// No description provided for @unassignedLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقع غير محدد'**
+  String get unassignedLocation;
+
+  /// No description provided for @quantityAtStockDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية في تاريخ المخزون'**
+  String get quantityAtStockDate;
+
+  /// No description provided for @dailyUsageLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستهلاك اليومي (نفس الوحدة/يوم)'**
+  String get dailyUsageLabel;
+
+  /// No description provided for @quantityRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل كمية غير سالبة'**
+  String get quantityRequired;
+
+  /// No description provided for @positiveUsageRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل استهلاكاً يومياً موجباً أو اترك الحقل فارغاً'**
+  String get positiveUsageRequired;
+
+  /// No description provided for @forecastTooLong.
+  ///
+  /// In ar, this message translates to:
+  /// **'التوقع كبير جداً؛ تحقق من الكمية والاستهلاك اليومي'**
+  String get forecastTooLong;
+
+  /// No description provided for @manualForecastHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا كان الاستهلاك اليومي غير معروف، أدخل عدد الأيام المتوقع يدوياً.'**
+  String get manualForecastHint;
+
+  /// No description provided for @computedForecastLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام المحسوبة حتى النفاد'**
+  String get computedForecastLabel;
+
+  /// No description provided for @unknownUsageLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستهلاك اليومي غير معروف'**
+  String get unknownUsageLabel;
+
+  /// No description provided for @estimatedQuantityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية المقدرة الآن'**
+  String get estimatedQuantityLabel;
+
+  /// No description provided for @newStockQuantityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي الكمية بعد إعادة التعبئة'**
+  String get newStockQuantityLabel;
+
+  /// No description provided for @currentStockQuantityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية المقاسة الآن'**
+  String get currentStockQuantityLabel;
+
+  /// No description provided for @preRefillQuantityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية المقاسة قبل إعادة التعبئة (اختياري)'**
+  String get preRefillQuantityLabel;
+
+  /// No description provided for @refillInferenceHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل المخزون المقاس قبل إعادة التعبئة وبعدها بنفس الوحدة. إذا لم تقس الكمية المتبقية فاتركها فارغة.'**
+  String get refillInferenceHint;
+
+  /// No description provided for @inferredUsageLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستهلاك المستنتج من هذه الفترة'**
+  String get inferredUsageLabel;
+
+  /// No description provided for @noInferenceLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد تقدير صالح للاستهلاك من هذه الفترة؛ سيتم الاحتفاظ بالمعدل المدخل إن وجد.'**
+  String get noInferenceLabel;
+
+  /// No description provided for @refillTotalTooSmall.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب أن يزيد الإجمالي بعد إعادة التعبئة على الكمية قبلها'**
+  String get refillTotalTooSmall;
+
+  /// No description provided for @expectedDepletionLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'النفاد المتوقع'**
+  String get expectedDepletionLabel;
+
+  /// No description provided for @stockDateExplanation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشير الكمية والتوقع إلى تاريخ المخزون المحدد. استخدم نفس الوحدة للكمية والاستهلاك اليومي.'**
+  String get stockDateExplanation;
+
+  /// No description provided for @locationRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل موقعاً'**
+  String get locationRequired;
 }
 
 class _AppLocalizationsDelegate

@@ -12,7 +12,7 @@ import '../models/log_retention_option.dart';
 
 class StorageService {
   static const String _dbName = 'baly_groceries_tracker.db';
-  static const int _dbVersion = 2;
+  static const int _dbVersion = 3;
 
   // Tables
   static const String _tableName = 'items';
@@ -77,7 +77,10 @@ class StorageService {
         warningThresholdDays INTEGER NOT NULL DEFAULT 10,
         urgentThresholdDays INTEGER NOT NULL DEFAULT 3,
         lastRefreshedAt     TEXT,
-        notes               TEXT
+        notes               TEXT,
+        location            TEXT NOT NULL DEFAULT '',
+        quantity            REAL,
+        dailyUsage          REAL
       )
     ''');
 
@@ -129,6 +132,13 @@ class StorageService {
     if (oldVersion < 2) {
       final batch = db.batch();
       _createSettingsBackupTable(batch);
+      await batch.commit(noResult: true);
+    }
+    if (oldVersion < 3) {
+      final batch = db.batch();
+      batch.execute("ALTER TABLE $_tableName ADD COLUMN location TEXT NOT NULL DEFAULT ''");
+      batch.execute('ALTER TABLE $_tableName ADD COLUMN quantity REAL');
+      batch.execute('ALTER TABLE $_tableName ADD COLUMN dailyUsage REAL');
       await batch.commit(noResult: true);
     }
   }
@@ -197,7 +207,23 @@ class StorageService {
           _shoppingItemsTableName,
           _itemChangeLogsTableName,
         ]) {
-          await txn.execute('INSERT INTO main.$table SELECT * FROM live.$table');
+          // A scheduled backup can run before the first launch after an
+          // upgrade. Copy the source columns by name so newly added columns
+          // in the snapshot receive their schema defaults.
+          final sourceColumns = await txn.rawQuery(
+            'PRAGMA live.table_info($table)',
+          );
+          if (sourceColumns.isEmpty) {
+            throw StateError('Missing backup source table: $table');
+          }
+          final columns = sourceColumns
+              .map((column) => column['name'] as String)
+              .map((name) => '"${name.replaceAll('"', '""')}"')
+              .join(', ');
+          await txn.execute(
+            'INSERT INTO main.$table ($columns) '
+            'SELECT $columns FROM live.$table',
+          );
         }
         await txn.delete('sqlite_sequence');
         await txn.execute(

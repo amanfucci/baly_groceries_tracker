@@ -50,6 +50,10 @@ The app sends a notification when any household supply is close to running out, 
 
 You can also manage notifications and disable them for any item as you wish, and choose your preferred time for notifications to arrive.
 
+### Storage Locations and Depletion Forecasts
+
+Assign items to a location to group them on Home. Record the measured stock and daily usage to estimate when each item will run out. The app can infer daily usage from stock measured before a refill. [Location and depletion guide](LOCATION_AND_DEPLETION.md)
+
 ### Built-in Shopping List
 
 No need to write your shopping list elsewhere. The app provides a shopping list where you can add items that are about to run out, along with anything else you don't track within the app.
