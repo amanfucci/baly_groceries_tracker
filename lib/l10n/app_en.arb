@@ -2014,5 +2014,57 @@
   "refillTotalTooSmall": "Total after refill must exceed the quantity before refill",
   "expectedDepletionLabel": "Expected depletion",
   "stockDateExplanation": "Quantity and forecast refer to the selected stock date. Use the same unit for quantity and daily usage.",
-  "locationRequired": "Enter a location"
+  "locationRequired": "Enter a location",
+  "nutritionTab": "Nutrients",
+  "macrosTab": "Macros",
+  "nutritionProfile": "Nutrition profile",
+  "nutritionPerUnit": "Enter values for one unit of tracked stock. Leave all four fields blank to skip.",
+  "nutritionKcal": "Calories (kcal)",
+  "nutritionProtein": "Protein",
+  "nutritionFat": "Fat",
+  "nutritionCarbs": "Carbohydrates",
+  "nutritionFatGrams": "Fat (g)",
+  "nutritionCarbsGrams": "Carbohydrates (g)",
+  "nutritionProteinGrams": "Protein (g)",
+  "nutritionIncompleteProfile": "Fill in all four nutrition values, or leave all four blank",
+  "nutritionInvalidValue": "Enter a number of zero or more",
+  "nutritionDay": "Day",
+  "nutritionWeek": "Week",
+  "nutritionMonth": "Month",
+  "nutritionPreviousPeriod": "Previous period",
+  "nutritionNextPeriod": "Next period",
+  "nutritionDailyAverage": "Estimated daily average",
+  "nutritionEstimateDescription": "Estimated from stock usage. Scroll through time and tap a point for kcal and grams.",
+  "nutritionLoadError": "Could not load nutritional estimates",
+  "nutritionNoData": "Add a nutrition profile, stock quantity, and daily usage to see an estimate.",
+  "nutritionNoPeriodData": "No estimate for this period",
+  "nutritionNoContributions": "No estimated contributions for this period.",
+  "nutritionTotal": "Total per day",
+  "nutritionKcalValue": "{value} kcal",
+  "nutritionGramsValue": "{value} g",
+  "nutritionMacroValue": "{grams} g · {percent}",
+  "@nutritionKcalValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@nutritionGramsValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@nutritionMacroValue": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  }
 }

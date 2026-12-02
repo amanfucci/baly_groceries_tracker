@@ -2,6 +2,7 @@
 
 import 'dart:convert';
 import 'package:equatable/equatable.dart';
+import 'nutrition_values.dart';
 
 enum ItemStatus { safe, warning, urgent }
 
@@ -15,6 +16,7 @@ class ItemModel extends Equatable {
   final double? quantity;
   /// Consumption in the same units per day, when known.
   final double? dailyUsage;
+  final NutritionValues? nutrition;
   final DateTime createdAt;
   final bool notificationsEnabled;
   final int warningThresholdDays;
@@ -30,6 +32,7 @@ class ItemModel extends Equatable {
     this.location = '',
     this.quantity,
     this.dailyUsage,
+    this.nutrition,
     required this.createdAt,
     this.notificationsEnabled = true,
     this.warningThresholdDays = 10,
@@ -49,6 +52,10 @@ class ItemModel extends Equatable {
       'location': location,
       'quantity': quantity,
       'dailyUsage': dailyUsage,
+      'nutritionKcal': nutrition?.kcal,
+      'nutritionFat': nutrition?.fat,
+      'nutritionCarbs': nutrition?.carbohydrates,
+      'nutritionProtein': nutrition?.protein,
       'createdAt': createdAt.toIso8601String(),
       'notificationsEnabled': notificationsEnabled ? 1 : 0,
       'warningThresholdDays': warningThresholdDays,
@@ -77,6 +84,7 @@ class ItemModel extends Equatable {
       location: (map['location'] as String? ?? '').trim(),
       quantity: (map['quantity'] as num?)?.toDouble(),
       dailyUsage: (map['dailyUsage'] as num?)?.toDouble(),
+      nutrition: NutritionValues.fromMap(map),
       createdAt: map['createdAt'] != null
           ? DateTime.parse(map['createdAt'] as String)
           : DateTime.now(),
@@ -182,6 +190,8 @@ class ItemModel extends Equatable {
     double? dailyUsage,
     bool clearQuantity = false,
     bool clearDailyUsage = false,
+    NutritionValues? nutrition,
+    bool clearNutrition = false,
     DateTime? createdAt,
     bool? notificationsEnabled,
     int? warningThresholdDays,
@@ -199,6 +209,7 @@ class ItemModel extends Equatable {
       location: location ?? this.location,
       quantity: clearQuantity ? null : (quantity ?? this.quantity),
       dailyUsage: clearDailyUsage ? null : (dailyUsage ?? this.dailyUsage),
+      nutrition: clearNutrition ? null : (nutrition ?? this.nutrition),
       createdAt: createdAt ?? this.createdAt,
       notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
       warningThresholdDays: warningThresholdDays ?? this.warningThresholdDays,
@@ -219,6 +230,7 @@ class ItemModel extends Equatable {
         location,
         quantity,
         dailyUsage,
+        nutrition,
         createdAt,
         notificationsEnabled,
         warningThresholdDays,

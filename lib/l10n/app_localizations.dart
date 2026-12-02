@@ -2365,6 +2365,174 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أدخل موقعاً'**
   String get locationRequired;
+
+  /// No description provided for @nutritionTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'العناصر الغذائية'**
+  String get nutritionTab;
+
+  /// No description provided for @macrosTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'المغذيات الكبرى'**
+  String get macrosTab;
+
+  /// No description provided for @nutritionProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف الغذائي'**
+  String get nutritionProfile;
+
+  /// No description provided for @nutritionPerUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل القيم لوحدة واحدة من المخزون. اترك الحقول الأربعة فارغة للتخطي.'**
+  String get nutritionPerUnit;
+
+  /// No description provided for @nutritionKcal.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعرات الحرارية'**
+  String get nutritionKcal;
+
+  /// No description provided for @nutritionProtein.
+  ///
+  /// In ar, this message translates to:
+  /// **'البروتين'**
+  String get nutritionProtein;
+
+  /// No description provided for @nutritionFat.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدهون'**
+  String get nutritionFat;
+
+  /// No description provided for @nutritionCarbs.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكربوهيدرات'**
+  String get nutritionCarbs;
+
+  /// No description provided for @nutritionFatGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدهون (غ)'**
+  String get nutritionFatGrams;
+
+  /// No description provided for @nutritionCarbsGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكربوهيدرات (غ)'**
+  String get nutritionCarbsGrams;
+
+  /// No description provided for @nutritionProteinGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'البروتين (غ)'**
+  String get nutritionProteinGrams;
+
+  /// No description provided for @nutritionIncompleteProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل القيم الغذائية الأربعة أو اترك الحقول الأربعة فارغة'**
+  String get nutritionIncompleteProfile;
+
+  /// No description provided for @nutritionInvalidValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل عددًا يساوي صفرًا أو أكثر'**
+  String get nutritionInvalidValue;
+
+  /// No description provided for @nutritionDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم'**
+  String get nutritionDay;
+
+  /// No description provided for @nutritionWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوع'**
+  String get nutritionWeek;
+
+  /// No description provided for @nutritionMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهر'**
+  String get nutritionMonth;
+
+  /// No description provided for @nutritionPreviousPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة السابقة'**
+  String get nutritionPreviousPeriod;
+
+  /// No description provided for @nutritionNextPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة التالية'**
+  String get nutritionNextPeriod;
+
+  /// No description provided for @nutritionDailyAverage.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتوسط اليومي المقدّر'**
+  String get nutritionDailyAverage;
+
+  /// No description provided for @nutritionEstimateDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدير مبني على استخدام المخزون. مرّر عبر الفترات واضغط على نقطة لعرض السعرات والغرامات.'**
+  String get nutritionEstimateDescription;
+
+  /// No description provided for @nutritionLoadError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل التقديرات الغذائية'**
+  String get nutritionLoadError;
+
+  /// No description provided for @nutritionNoData.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف ملفًا غذائيًا وكمية المخزون والاستهلاك اليومي لعرض تقدير.'**
+  String get nutritionNoData;
+
+  /// No description provided for @nutritionNoPeriodData.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد تقدير لهذه الفترة'**
+  String get nutritionNoPeriodData;
+
+  /// No description provided for @nutritionNoContributions.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مساهمات مقدّرة لهذه الفترة.'**
+  String get nutritionNoContributions;
+
+  /// No description provided for @nutritionTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجمالي يوميًا'**
+  String get nutritionTotal;
+
+  /// No description provided for @nutritionKcalValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{value} سعرة حرارية'**
+  String nutritionKcalValue(String value);
+
+  /// No description provided for @nutritionGramsValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{value} غ'**
+  String nutritionGramsValue(String value);
+
+  /// No description provided for @nutritionMacroValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{grams} غ · {percent}'**
+  String nutritionMacroValue(String grams, String percent);
 }
 
 class _AppLocalizationsDelegate

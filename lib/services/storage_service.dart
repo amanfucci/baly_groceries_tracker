@@ -6,19 +6,28 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart' as p;
 import '../models/item_model.dart';
+import '../models/nutrition_values.dart';
+import 'json_backup.dart';
 import '../models/shopping_item_model.dart';
 import '../models/item_change_log_model.dart';
 import '../models/log_retention_option.dart';
 
 class StorageService {
   static const String _dbName = 'baly_groceries_tracker.db';
-  static const int _dbVersion = 3;
+  static const int _dbVersion = 4;
 
   // Tables
   static const String _tableName = 'items';
   static const String _shoppingItemsTableName = 'shopping_items';
   static const String _itemChangeLogsTableName = 'item_change_logs';
   static const String _settingsBackupTableName = 'settings_backup';
+  static const _backupTables = {
+    _tableName,
+    _shoppingItemsTableName,
+    _itemChangeLogsTableName,
+    _settingsBackupTableName,
+    'sqlite_sequence',
+  };
 
   // SharedPreferences Keys
   static const String _hasSeededKey = 'has_seeded_default_items';
@@ -80,7 +89,8 @@ class StorageService {
         notes               TEXT,
         location            TEXT NOT NULL DEFAULT '',
         quantity            REAL,
-        dailyUsage          REAL
+        dailyUsage          REAL,
+        ${NutritionValues.columns.map((column) => '$column REAL').join(', ')}
       )
     ''');
 
@@ -141,6 +151,13 @@ class StorageService {
       batch.execute('ALTER TABLE $_tableName ADD COLUMN dailyUsage REAL');
       await batch.commit(noResult: true);
     }
+    if (oldVersion < 4) {
+      final batch = db.batch();
+      for (final column in NutritionValues.columns) {
+        batch.execute('ALTER TABLE $_tableName ADD COLUMN $column REAL');
+      }
+      await batch.commit(noResult: true);
+    }
   }
 
   void _createSettingsBackupTable(Batch batch) {
@@ -190,15 +207,7 @@ class StorageService {
   Future<void> writeBackupSnapshot(String destination, String source) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.reload();
-    final db = await openDatabase(
-      destination,
-      version: _dbVersion,
-      onCreate: _onCreateDatabase,
-      singleInstance: false,
-      onConfigure: (db) async {
-        await db.rawQuery('PRAGMA journal_mode = DELETE');
-      },
-    );
+    final db = await _openSnapshotDatabase(destination);
     try {
       await db.execute('ATTACH DATABASE ? AS live', [source]);
       await db.transaction((txn) async {
@@ -230,6 +239,52 @@ class StorageService {
           'INSERT INTO main.sqlite_sequence SELECT * FROM live.sqlite_sequence',
         );
         await _writeBackupPreferences(txn, prefs);
+      });
+    } finally {
+      await db.close();
+    }
+  }
+
+  Future<Database> _openSnapshotDatabase(String path) => openDatabase(
+    path,
+    version: _dbVersion,
+    onCreate: _onCreateDatabase,
+    singleInstance: false,
+    onConfigure: (db) async {
+      await db.rawQuery('PRAGMA journal_mode = DELETE');
+    },
+  );
+
+  Future<String> exportBackupJson(String snapshot) async {
+    final db = await openDatabase(snapshot, readOnly: true, singleInstance: false);
+    try {
+      return JsonBackup.encode({
+        for (final table in _backupTables) table: await db.query(table),
+      });
+    } finally {
+      await db.close();
+    }
+  }
+
+  Future<void> importBackupJson(String contents, String destination) async {
+    final tables = JsonBackup.decode(contents, _backupTables);
+    if (tables[_tableName]!.any((row) => row['id'] is! String ||
+        (row['id'] as String).trim().isEmpty)) {
+      throw const FormatException('Invalid inventory item ID');
+    }
+    final db = await _openSnapshotDatabase(destination);
+    try {
+      await db.transaction((txn) async {
+        for (final entry in tables.entries) {
+          if (entry.key == 'sqlite_sequence') {
+            await txn.delete('sqlite_sequence');
+          }
+          final batch = txn.batch();
+          for (final row in entry.value) {
+            batch.insert(entry.key, row);
+          }
+          await batch.commit(noResult: true);
+        }
       });
     } finally {
       await db.close();
@@ -549,6 +604,11 @@ class StorageService {
       whereArgs: [itemId],
       orderBy: 'timestamp DESC',
     );
+    return rows.map(ItemChangeLogModel.fromMap).toList();
+  }
+
+  Future<List<ItemChangeLogModel>> getAllItemChangeLogs() async {
+    final rows = await _database.query(_itemChangeLogsTableName, orderBy: 'id');
     return rows.map(ItemChangeLogModel.fromMap).toList();
   }
 

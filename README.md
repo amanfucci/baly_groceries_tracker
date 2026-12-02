@@ -76,13 +76,20 @@ The app lets you review the change history to see what was modified and when, wi
 
 All your data is stored locally on your device, and the app works fully offline, with the ability to create backups and restore them whenever needed.
 
+### Nutrition Profiles and Intake Estimates
+
+- Enter calories, fat, carbohydrates and protein per tracked unit in an item’s **Nutrition profile**. For example, if one stock unit is a 100 g portion, enter the values for 100 g. Use the same unit for stock quantity and daily usage.
+- **Nutrients** shows estimated consumption over time. Scroll the chart and tap a point for kcal and grams. Day, week and month views show period totals. The line uses the entered calories, and the stacked bands show each macronutrient’s share of the energy attributable to the three macros. The conversion uses 4 kcal/g for protein and carbohydrates and 9 kcal/g for fat. [FAO energy conversion factors](https://www.fao.org/4/y5022e/y5022e04.htm)
+- **Macros** shows the average grams per calendar day and each item’s percentage of the selected macro for a day, week or month. Weeks start on Monday. The current period includes days through today.
+- The model uses a constant daily usage rate between stock measurements and stops when the estimated stock runs out. For a completed interval, it uses the next refill’s recorded rate when available. It uses the rate on the last stock measurement for the current interval. Older measurements can use the item’s latest nutrition profile when the saved history predates profiles. The estimates reflect tracked household stock usage.
+
 ### Automatic Daily Backups
 
 1. Open **Settings → Backup & Restore** and turn on **Automatic daily backup**.
-2. Choose a writable destination in the Android folder picker. The app saves each daily `.db` snapshot in a **Baly Groceries Tracker Backups** subfolder.
-3. Use **Maximum backups to keep** to change the default of **7**. After a successful save, the app removes the oldest automatic backups above the limit in that subfolder.
+2. Choose a writable destination in the Android folder picker. The app saves each daily `.json` snapshot in a **Baly Groceries Tracker Backups** subfolder.
+3. Use **Maximum backups to keep** to change the default of **7**. After a successful save, the app removes the oldest automatic backups above the limit in that subfolder. Older automatic `.db` files count toward the same limit.
 
-Android may delay a scheduled backup. Choose the folder again if you move it or revoke the app's access. To restore a snapshot, choose **Restore Backup** in the same settings section and select the dated `.db` file.
+Android may delay a scheduled backup. Choose the folder again if you move it or revoke the app's access. To restore a snapshot, choose **Restore Backup** in the same settings section and select a `.json` backup or a legacy SQLite `.db` file. Manual and automatic JSON backups include nutrition profiles, stock history, shopping items and the usual backed-up preferences. Older backups restore with empty profiles until you add values.
 
 ### No Ads
 

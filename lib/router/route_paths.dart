@@ -9,6 +9,8 @@ abstract class RoutePaths {
   static const String home = '/home';
   static const String expiry = '/expiry';
   static const String shoppingList = '/shopping-list';
+  static const String nutrients = '/nutrients';
+  static const String macros = '/macros';
   static const String settings = '/settings';
 
   // Onboarding & Language Selection

@@ -15,7 +15,7 @@ internal class BackupDocuments(private val resolver: ContentResolver, private va
         val folder = children(root).firstOrNull {
             it.name == folderName && it.isDirectory
         }?.uri ?: create(root, Document.MIME_TYPE_DIR, folderName)
-        val fileName = "${backupPrefix}${date}.db"
+        val fileName = "${backupPrefix}${date}.json"
         val documents = children(folder)
 
         // Remove remnants of an interrupted write before reusing its staging name.
@@ -86,6 +86,6 @@ internal class BackupDocuments(private val resolver: ContentResolver, private va
         const val folderName = "Baly Groceries Tracker Backups"
         const val backupPrefix = "baly_groceries_tracker_auto_"
         const val pendingName = "${backupPrefix}pending"
-        val backupFilePattern = Regex("${backupPrefix}[0-9]{4}-[0-9]{2}-[0-9]{2}\\.db")
+        val backupFilePattern = Regex("${backupPrefix}[0-9]{4}-[0-9]{2}-[0-9]{2}\\.(db|json)")
     }
 }

@@ -1317,4 +1317,99 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationRequired => 'Enter a location';
+
+  @override
+  String get nutritionTab => 'Nutrients';
+
+  @override
+  String get macrosTab => 'Macros';
+
+  @override
+  String get nutritionProfile => 'Nutrition profile';
+
+  @override
+  String get nutritionPerUnit =>
+      'Enter values for one unit of tracked stock. Leave all four fields blank to skip.';
+
+  @override
+  String get nutritionKcal => 'Calories (kcal)';
+
+  @override
+  String get nutritionProtein => 'Protein';
+
+  @override
+  String get nutritionFat => 'Fat';
+
+  @override
+  String get nutritionCarbs => 'Carbohydrates';
+
+  @override
+  String get nutritionFatGrams => 'Fat (g)';
+
+  @override
+  String get nutritionCarbsGrams => 'Carbohydrates (g)';
+
+  @override
+  String get nutritionProteinGrams => 'Protein (g)';
+
+  @override
+  String get nutritionIncompleteProfile =>
+      'Fill in all four nutrition values, or leave all four blank';
+
+  @override
+  String get nutritionInvalidValue => 'Enter a number of zero or more';
+
+  @override
+  String get nutritionDay => 'Day';
+
+  @override
+  String get nutritionWeek => 'Week';
+
+  @override
+  String get nutritionMonth => 'Month';
+
+  @override
+  String get nutritionPreviousPeriod => 'Previous period';
+
+  @override
+  String get nutritionNextPeriod => 'Next period';
+
+  @override
+  String get nutritionDailyAverage => 'Estimated daily average';
+
+  @override
+  String get nutritionEstimateDescription =>
+      'Estimated from stock usage. Scroll through time and tap a point for kcal and grams.';
+
+  @override
+  String get nutritionLoadError => 'Could not load nutritional estimates';
+
+  @override
+  String get nutritionNoData =>
+      'Add a nutrition profile, stock quantity, and daily usage to see an estimate.';
+
+  @override
+  String get nutritionNoPeriodData => 'No estimate for this period';
+
+  @override
+  String get nutritionNoContributions =>
+      'No estimated contributions for this period.';
+
+  @override
+  String get nutritionTotal => 'Total per day';
+
+  @override
+  String nutritionKcalValue(String value) {
+    return '$value kcal';
+  }
+
+  @override
+  String nutritionGramsValue(String value) {
+    return '$value g';
+  }
+
+  @override
+  String nutritionMacroValue(String grams, String percent) {
+    return '$grams g · $percent';
+  }
 }

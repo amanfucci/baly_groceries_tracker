@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
+import 'package:sqflite/sqflite.dart';
 import 'package:baly_groceries_tracker/services/storage_service.dart';
 
 /// The single source of truth for SharedPreferences keys included in database
@@ -21,23 +22,31 @@ const backupPreferenceKeys = <String>[
 
 class BackupService {
   static String snapshotPath(Directory directory) =>
+      p.join(directory.path, 'backup.json');
+
+  static String _databaseFile(Directory directory) =>
       p.join(directory.path, 'backup.db');
 
   static Future<Directory> createSnapshot() async {
     final cache = await getTemporaryDirectory();
     final directory = await cache.createTemp('baly_backup_');
     try {
+      final storage = StorageService();
+      final database = _databaseFile(directory);
       await AutomaticBackupAndroid.lockDatabase();
       try {
         final source = await StorageService.databasePath;
         if (!await File(source).exists()) {
           throw const BackupException(BackupErrorType.backupFileNotFound);
         }
-        await StorageService()
-            .writeBackupSnapshot(snapshotPath(directory), source);
+        await storage.writeBackupSnapshot(database, source);
       } finally {
         await AutomaticBackupAndroid.unlockDatabase();
       }
+      await File(snapshotPath(directory)).writeAsString(
+        await storage.exportBackupJson(database),
+        flush: true,
+      );
       return directory;
     } catch (_) {
       await deleteSnapshot(directory);
@@ -66,8 +75,8 @@ class BackupService {
       final filePath = await FlutterFileDialog.saveFile(
         params: SaveFileDialogParams(
           sourceFilePath: snapshotPath(directory),
-          fileName: 'baly_groceries_tracker_backup_$timestamp.db',
-          mimeTypesFilter: ['application/x-sqlite3'],
+          fileName: 'baly_groceries_tracker_backup_$timestamp.json',
+          mimeTypesFilter: ['application/json'],
         ),
       );
       if (filePath == null) {
@@ -88,8 +97,8 @@ class BackupService {
 
   /// Restores the database from a user-selected file.
   ///
-  /// The selected file is only accepted once it passes a lightweight
-  /// SQLite header check. The current database and its `-wal`/`-shm`
+  /// JSON is imported into a temporary database. Legacy SQLite files are
+  /// accepted by their file header. The current database and its `-wal`/`-shm`
   /// sidecar files are then moved aside (not deleted) before the new
   /// file is copied into place. If anything fails after that point —
   /// the copy, or reopening the database — the original files are
@@ -103,7 +112,7 @@ class BackupService {
     File? originalDbBackup;
     String? originalWalBackup;
     String? originalShmBackup;
-    File? selectedFile;
+    Directory? importDirectory;
 
     try {
       final params = OpenFileDialogParams();
@@ -114,21 +123,26 @@ class BackupService {
         throw const BackupException(BackupErrorType.restoreCancelled);
       }
 
-      selectedFile = File(filePath);
+      var selectedFile = File(filePath);
       if (!await selectedFile.exists()) {
         throw const BackupException(BackupErrorType.restoreFileNotFound);
       }
 
-      // 1. Validate the SQLite header to ensure file integrity before touching the current database
-      final raf = await selectedFile.open();
-      try {
-        final bytes = await raf.read(16);
-        final header = String.fromCharCodes(bytes);
-        if (!header.startsWith('SQLite format 3')) {
-          throw const BackupException(BackupErrorType.restoreInvalidFile);
+      if (!await _isSQLite(selectedFile)) {
+        final cache = await getTemporaryDirectory();
+        importDirectory = await cache.createTemp('baly_restore_');
+        final destination = _databaseFile(importDirectory);
+        try {
+          await storage.importBackupJson(
+              await selectedFile.readAsString(), destination);
+        } on FormatException catch (error) {
+          throw BackupException(BackupErrorType.restoreInvalidFile,
+              cause: error);
+        } on DatabaseException catch (error) {
+          throw BackupException(BackupErrorType.restoreInvalidFile,
+              cause: error);
         }
-      } finally {
-        await raf.close();
+        selectedFile = File(destination);
       }
 
       // 2. Flush WAL and close the current database to prepare for file replacement
@@ -214,6 +228,17 @@ class BackupService {
       );
     } finally {
       if (databaseLocked) await AutomaticBackupAndroid.unlockDatabase();
+      if (importDirectory != null) await deleteSnapshot(importDirectory);
+    }
+  }
+
+  static Future<bool> _isSQLite(File file) async {
+    final handle = await file.open();
+    try {
+      return String.fromCharCodes(await handle.read(16)) ==
+          'SQLite format 3\u0000';
+    } finally {
+      await handle.close();
     }
   }
 
@@ -228,6 +253,7 @@ class BackupService {
     String? originalWalBackup,
     String? originalShmBackup,
   ) async {
+    if (!databaseWasClosed) return;
     if (originalDbBackup != null) {
       try {
         final targetPath = await StorageService.databasePath;
@@ -249,11 +275,9 @@ class BackupService {
       }
     }
 
-    if (databaseWasClosed) {
-      try {
-        await storage.reopenDatabase();
-      } catch (_) {}
-    }
+    try {
+      await storage.reopenDatabase();
+    } catch (_) {}
   }
 
   /// Safely deletes a file if it exists. Swallows errors to ensure

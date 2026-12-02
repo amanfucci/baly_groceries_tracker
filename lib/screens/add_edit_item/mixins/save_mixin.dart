@@ -1,6 +1,7 @@
 // lib/screens/add_edit_item/mixins/save_mixin.dart
 import 'package:flutter/material.dart';
 import '../../../models/item_model.dart';
+import '../../../models/nutrition_values.dart';
 import '../../../providers/items_provider.dart';
 import '../add_edit_item_state.dart';
 import 'package:go_router/go_router.dart';
@@ -20,6 +21,12 @@ mixin SaveMixin on AddEditItemState {
     setNameErrorText(null);
 
     if (!formKey.currentState!.validate()) return;
+
+    final nutrition = NutritionValues.fromMap(nutritionInput);
+    if (nutrition == null && hasNutritionInput) {
+      showError(context.loc.nutritionIncompleteProfile);
+      return;
+    }
 
     final name = nameCtrl.text.trim();
     final notifier = ref.read(itemsProvider.notifier);
@@ -60,6 +67,7 @@ mixin SaveMixin on AddEditItemState {
       warn: warn,
       urgent: urgent,
       actionType: actionType,
+      nutrition: nutrition,
     );
   }
 
@@ -87,6 +95,7 @@ mixin SaveMixin on AddEditItemState {
     required int warn,
     required int urgent,
     required String actionType,
+    required NutritionValues? nutrition,
   }) async {
     setState(() => setSaving(true));
 
@@ -103,6 +112,7 @@ mixin SaveMixin on AddEditItemState {
           location: locationCtrl.text.trim(),
           quantity: double.tryParse(quantityCtrl.text.trim()),
           dailyUsage: double.tryParse(usageCtrl.text.trim()),
+          nutrition: nutrition,
           createdAt: widget.item!.createdAt,
           notificationsEnabled: notificationsEnabled,
           warningThresholdDays: warn,
@@ -119,6 +129,7 @@ mixin SaveMixin on AddEditItemState {
           location: locationCtrl.text.trim(),
           quantity: double.tryParse(quantityCtrl.text.trim()),
           dailyUsage: double.tryParse(usageCtrl.text.trim()),
+          nutrition: nutrition,
           notes: notes.isEmpty ? null : notes,
           warningThresholdDays: warn,
           urgentThresholdDays: urgent,

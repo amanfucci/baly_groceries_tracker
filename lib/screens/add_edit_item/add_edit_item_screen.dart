@@ -243,6 +243,8 @@ class _AddEditItemScreenState extends AddEditItemState
               const SizedBox(height: 24),
               ..._buildItemInfoSection(),
               const SizedBox(height: 24),
+              _buildNutritionSection(),
+              const SizedBox(height: 24),
               ..._buildThresholdsSection(),
               const SizedBox(height: 24),
               ..._buildNotificationsSection(),
@@ -399,6 +401,40 @@ class _AddEditItemScreenState extends AddEditItemState
       ),
       const SizedBox(height: 24),
     ];
+  }
+
+  Widget _buildNutritionSection() {
+    final loc = context.loc;
+    final labels = [
+      loc.nutritionKcal,
+      loc.nutritionFatGrams,
+      loc.nutritionCarbsGrams,
+      loc.nutritionProteinGrams,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionTitle(title: loc.nutritionProfile, icon: Icons.restaurant_outlined),
+        const SizedBox(height: 4),
+        Text(loc.nutritionPerUnit),
+        const SizedBox(height: 12),
+        for (final entry in nutritionControllers.asMap().entries)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: TextFormField(
+              controller: entry.value,
+              decoration: InputDecoration(labelText: labels[entry.key]),
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              validator: (value) {
+                if (!hasNutritionInput) return null;
+                return parseNutrient(value ?? '') == null
+                    ? loc.nutritionInvalidValue
+                    : null;
+              },
+            ),
+          ),
+      ],
+    );
   }
 
   List<Widget> _buildItemInfoSection() {

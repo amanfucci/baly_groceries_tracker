@@ -1,6 +1,8 @@
 // lib/router/app_router.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../screens/nutrition/nutrients_screen.dart';
+import '../screens/nutrition/macros_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:baly_groceries_tracker/providers/app_state_provider.dart';
 
@@ -165,6 +167,22 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                 ),
               ],
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RoutePaths.nutrients,
+              builder: (context, state) => const NutrientsScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RoutePaths.macros,
+              builder: (context, state) => const MacrosScreen(),
             ),
           ],
         ),

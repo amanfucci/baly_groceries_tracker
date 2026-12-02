@@ -2014,5 +2014,57 @@
   "refillTotalTooSmall": "يجب أن يزيد الإجمالي بعد إعادة التعبئة على الكمية قبلها",
   "expectedDepletionLabel": "النفاد المتوقع",
   "stockDateExplanation": "تشير الكمية والتوقع إلى تاريخ المخزون المحدد. استخدم نفس الوحدة للكمية والاستهلاك اليومي.",
-  "locationRequired": "أدخل موقعاً"
+  "locationRequired": "أدخل موقعاً",
+  "nutritionTab": "العناصر الغذائية",
+  "macrosTab": "المغذيات الكبرى",
+  "nutritionProfile": "الملف الغذائي",
+  "nutritionPerUnit": "أدخل القيم لوحدة واحدة من المخزون. اترك الحقول الأربعة فارغة للتخطي.",
+  "nutritionKcal": "السعرات الحرارية",
+  "nutritionProtein": "البروتين",
+  "nutritionFat": "الدهون",
+  "nutritionCarbs": "الكربوهيدرات",
+  "nutritionFatGrams": "الدهون (غ)",
+  "nutritionCarbsGrams": "الكربوهيدرات (غ)",
+  "nutritionProteinGrams": "البروتين (غ)",
+  "nutritionIncompleteProfile": "أدخل القيم الغذائية الأربعة أو اترك الحقول الأربعة فارغة",
+  "nutritionInvalidValue": "أدخل عددًا يساوي صفرًا أو أكثر",
+  "nutritionDay": "يوم",
+  "nutritionWeek": "أسبوع",
+  "nutritionMonth": "شهر",
+  "nutritionPreviousPeriod": "الفترة السابقة",
+  "nutritionNextPeriod": "الفترة التالية",
+  "nutritionDailyAverage": "المتوسط اليومي المقدّر",
+  "nutritionEstimateDescription": "التقدير مبني على استخدام المخزون. مرّر عبر الفترات واضغط على نقطة لعرض السعرات والغرامات.",
+  "nutritionLoadError": "تعذّر تحميل التقديرات الغذائية",
+  "nutritionNoData": "أضف ملفًا غذائيًا وكمية المخزون والاستهلاك اليومي لعرض تقدير.",
+  "nutritionNoPeriodData": "لا يوجد تقدير لهذه الفترة",
+  "nutritionNoContributions": "لا توجد مساهمات مقدّرة لهذه الفترة.",
+  "nutritionTotal": "الإجمالي يوميًا",
+  "nutritionKcalValue": "{value} سعرة حرارية",
+  "nutritionGramsValue": "{value} غ",
+  "nutritionMacroValue": "{grams} غ · {percent}",
+  "@nutritionKcalValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@nutritionGramsValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@nutritionMacroValue": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  }
 }

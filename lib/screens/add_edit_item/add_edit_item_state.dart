@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'add_edit_item_screen.dart';
+import '../../models/nutrition_values.dart';
 
 /// Abstract base that owns every controller, field, and computed property.
 /// Mixins and the concrete State class compose on top of this.
@@ -16,6 +17,7 @@ abstract class AddEditItemState extends ConsumerState<AddEditItemScreen> {
   late TextEditingController locationCtrl;
   late TextEditingController quantityCtrl;
   late TextEditingController usageCtrl;
+  late final List<TextEditingController> nutritionControllers;
   late TextEditingController warningCtrl;
   late TextEditingController urgentCtrl;
   late TextEditingController notesCtrl;
@@ -44,6 +46,7 @@ abstract class AddEditItemState extends ConsumerState<AddEditItemScreen> {
   late String _initialLocation;
   late String _initialQuantity;
   late String _initialUsage;
+  late final List<String> _initialNutrition;
   late String _initialWarning;
   late String _initialUrgent;
   late String _initialNotes;
@@ -59,6 +62,9 @@ abstract class AddEditItemState extends ConsumerState<AddEditItemScreen> {
       locationCtrl.text != _initialLocation ||
       quantityCtrl.text != _initialQuantity ||
       usageCtrl.text != _initialUsage ||
+      nutritionControllers.asMap().entries.any(
+        (entry) => entry.value.text != _initialNutrition[entry.key],
+      ) ||
       warningCtrl.text != _initialWarning ||
       urgentCtrl.text != _initialUrgent ||
       notesCtrl.text != _initialNotes ||
@@ -76,6 +82,12 @@ abstract class AddEditItemState extends ConsumerState<AddEditItemScreen> {
     locationCtrl = TextEditingController(text: i?.location ?? '');
     quantityCtrl = TextEditingController(text: i?.quantity?.toString() ?? '');
     usageCtrl = TextEditingController(text: i?.dailyUsage?.toString() ?? '');
+    final nutrition = i?.nutrition;
+    nutritionControllers = [
+      for (var index = 0; index < NutritionValues.columns.length; index++)
+        TextEditingController(text: nutrition?.props[index].toString() ?? ''),
+    ];
+    _initialNutrition = nutritionControllers.map((controller) => controller.text).toList();
     warningCtrl = TextEditingController(text: (i?.warningThresholdDays ?? 10).toString());
     urgentCtrl = TextEditingController(text: (i?.urgentThresholdDays ?? 3).toString());
     notesCtrl = TextEditingController(text: i?.notes ?? '');
@@ -97,6 +109,24 @@ abstract class AddEditItemState extends ConsumerState<AddEditItemScreen> {
     _initialLastRefreshedAt = lastRefreshedAt;
   }
 
+  bool get hasNutritionInput => nutritionControllers.any(
+    (controller) => controller.text.trim().isNotEmpty,
+  );
+
+  Map<String, double?> get nutritionInput => {
+    for (final entry in nutritionControllers.asMap().entries)
+      NutritionValues.columns[entry.key]: parseNutrient(entry.value.text),
+  };
+
+  double? parseNutrient(String input) {
+    final normalized = input.trim().replaceAllMapped(RegExp('[٠-٩۰-۹]'), (match) {
+      final code = match[0]!.codeUnitAt(0);
+      return (code - (code >= 0x6F0 ? 0x6F0 : 0x660)).toString();
+    }).replaceAll(RegExp('[,٫]'), '.');
+    final value = double.tryParse(normalized);
+    return value != null && value.isFinite && value >= 0 ? value : null;
+  }
+
   @override
   void dispose() {
     nameCtrl.dispose();
@@ -105,6 +135,9 @@ abstract class AddEditItemState extends ConsumerState<AddEditItemScreen> {
     locationCtrl.dispose();
     quantityCtrl.dispose();
     usageCtrl.dispose();
+    for (final controller in nutritionControllers) {
+      controller.dispose();
+    }
     warningCtrl.dispose();
     urgentCtrl.dispose();
     notesCtrl.dispose();
