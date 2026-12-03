@@ -9,6 +9,8 @@ permissions:
 
 jobs:
   build:
+    # Modified Android distribution requires distinct branding and application ID.
+    if: github.repository == 'rw-account/baly_groceries_tracker'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

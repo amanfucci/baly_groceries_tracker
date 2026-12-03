@@ -2,7 +2,7 @@
 
 Verified repository snapshot on 2026-12-03. The feature tip identifies the source immediately before this documentation commit. Use Git to resolve the current tip.
 
-- Branch for this copy is `feature/automatic-daily-backup`.
+- This candidate combines the two feature branches with the former default branch as source version `1.2.0+207`. The branch below identifies the pre-merge feature baseline.
 - Verified feature tip is `454d7c3c1eff449d4d8697f2b906a4a553c1ec90`.
 - Implementation for this branch. Combined location/depletion, scheduled backup, nutrition profiles, Nutrients and Macros tabs, and manual/automatic JSON exports with legacy SQLite restore. Schema v4.
 
@@ -18,5 +18,5 @@ Verified repository snapshot on 2026-12-03. The feature tip identifies the sourc
 
 - `533e27f` added daily backups, `f067492` merged the location changes, and `454d7c3` added nutrition and JSON interchange. The merge's debug workflow also passed. [Merge build](https://github.com/amanfucci/baly_groceries_tracker/actions/runs/46600726703)
 - Prior workspace checks exercised older SQLite snapshots, nutrition estimates and navigation, JSON round trips and restore using desktop SQLite plus a mocked picker, and mixed-format rotation using a simulated Android document provider. These are historical local reports, with no claimed hardware test.
-- The rewritten README and six feature screenshots were still local on the combined checkout at handoff. Preserve that worktree. Documentation here does not land those separate edits.
+- The English and Arabic READMEs identify the tagged fork source separately from the upstream app downloads. Earlier handoff notes mention unpublished screenshots. This release candidate uses tracked assets.
 - The local APK build had previously hit workspace disk limits. GitHub Actions subsequently produced APKs. Physical-device behavior and distribution prerequisites remain open in [TASKS.md](TASKS.md).

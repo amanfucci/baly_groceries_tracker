@@ -3,6 +3,8 @@ name: Build debug APK
 on:
   push:
     branches:
+      - main
+      - codex/consolidate-release
       - feature/location-depletion
       - feature/automatic-daily-backup
   pull_request:
@@ -51,6 +53,7 @@ jobs:
         run: flutter build apk --debug
 
       - name: Upload debug APK
+        if: github.repository == 'rw-account/baly_groceries_tracker'
         uses: actions/upload-artifact@v7
         with:
           name: baly-groceries-tracker-debug

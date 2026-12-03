@@ -22,7 +22,17 @@ This reduces waste, lowers the risk of financial strain caused by poor planning,
 
 Perfect for families and anyone seeking a better, more organized life.
 
-## Download
+## Fork source release
+
+Version 1.2.0 combines storage locations and depletion forecasts, scheduled
+backups, nutrition profiles, and JSON backup/restore. Get the tagged source
+from [the fork’s releases](https://github.com/amanfucci/baly_groceries_tracker/releases).
+The fork’s release contains source archives. See the [trademark policy](TRADEMARK.md)
+for the requirements that apply to distributing a modified Android build.
+
+## Original app downloads
+
+The download links below are for the upstream app.
 
 <div align="center">
   <a href="https://baly-groceries-tracker.en.uptodown.com/android">

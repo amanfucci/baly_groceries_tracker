@@ -36,6 +36,7 @@ jobs:
         run: flutter build apk --release
 
       - name: Upload APK
+        if: github.repository == 'rw-account/baly_groceries_tracker'
         uses: actions/upload-artifact@v7
         with:
           name: baly-groceries-tracker-apk
