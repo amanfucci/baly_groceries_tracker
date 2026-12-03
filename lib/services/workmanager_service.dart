@@ -3,6 +3,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
+import 'automatic_backup_service.dart';
 import 'notification_service.dart';
 import 'storage_service.dart';
 
@@ -20,9 +21,11 @@ void callbackDispatcher() {
     WidgetsFlutterBinding.ensureInitialized();
 
     try {
-      await NotificationService.init();
-
+      if (task == AutomaticBackupService.task) {
+        return await AutomaticBackupService.run();
+      }
       if (task == dailyTask) {
+        await NotificationService.init();
         final items = await StorageService().getAllItemsBackground();
         await NotificationService.showDailySummaryNow(items);
       }

@@ -1229,6 +1229,22 @@
     "description": "Backup & Restore section title"
   },
 
+  "automaticDailyBackup": "Automatic daily backup",
+  "automaticDailyBackupSubtitle": "Save a daily copy in a folder you choose",
+  "automaticBackupFolder": "Backup folder",
+  "automaticBackupChooseFolder": "Choose a folder",
+  "automaticBackupLimit": "Maximum backups to keep",
+  "automaticBackupKeepCount": "{count, plural, one{Keep 1 backup} other{Keep {count} backups}}",
+  "automaticBackupInvalidLimit": "Enter a whole number greater than zero",
+  "automaticBackupSettingsError": "Could not update automatic backup settings",
+  "@automaticBackupKeepCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
   "createBackup": "Create Backup",
   "@createBackup": {
     "description": "Label for creating a backup"
@@ -1976,5 +1992,79 @@
   "dontAskAgain": "Don't ask again",
   "@dontAskAgain": {
     "description": "Button label to prevent showing banner again"
+  },
+  "locationLabel": "Location",
+  "locationHint": "e.g. Pantry, Fridge, Bathroom",
+  "unassignedLocation": "Unassigned location",
+  "quantityAtStockDate": "Quantity at stock date",
+  "dailyUsageLabel": "Daily usage (same units/day)",
+  "quantityRequired": "Enter a non-negative quantity",
+  "positiveUsageRequired": "Enter a positive daily usage or leave it blank",
+  "forecastTooLong": "Forecast is too large; check quantity and daily usage",
+  "manualForecastHint": "If daily usage is unknown, enter estimated days manually.",
+  "computedForecastLabel": "Calculated depletion days",
+  "unknownUsageLabel": "Daily usage unknown",
+  "estimatedQuantityLabel": "Estimated quantity now",
+  "newStockQuantityLabel": "Total quantity after refill",
+  "currentStockQuantityLabel": "Measured quantity now",
+  "preRefillQuantityLabel": "Measured quantity before refill (optional)",
+  "refillInferenceHint": "Enter measured stock before and after refilling in the same units. If you did not measure the remaining stock, leave it blank.",
+  "inferredUsageLabel": "Usage inferred from this interval",
+  "noInferenceLabel": "No valid usage estimate from this interval; keeping the entered rate, if any.",
+  "refillTotalTooSmall": "Total after refill must exceed the quantity before refill",
+  "expectedDepletionLabel": "Expected depletion",
+  "stockDateExplanation": "Quantity and forecast refer to the selected stock date. Use the same unit for quantity and daily usage.",
+  "locationRequired": "Enter a location",
+  "nutritionTab": "Nutrients",
+  "macrosTab": "Macros",
+  "nutritionProfile": "Nutrition profile",
+  "nutritionPerUnit": "Enter values for one unit of tracked stock. Leave all four fields blank to skip.",
+  "nutritionKcal": "Calories (kcal)",
+  "nutritionProtein": "Protein",
+  "nutritionFat": "Fat",
+  "nutritionCarbs": "Carbohydrates",
+  "nutritionFatGrams": "Fat (g)",
+  "nutritionCarbsGrams": "Carbohydrates (g)",
+  "nutritionProteinGrams": "Protein (g)",
+  "nutritionIncompleteProfile": "Fill in all four nutrition values, or leave all four blank",
+  "nutritionInvalidValue": "Enter a number of zero or more",
+  "nutritionDay": "Day",
+  "nutritionWeek": "Week",
+  "nutritionMonth": "Month",
+  "nutritionPreviousPeriod": "Previous period",
+  "nutritionNextPeriod": "Next period",
+  "nutritionDailyAverage": "Estimated daily average",
+  "nutritionEstimateDescription": "Estimated from stock usage. Scroll through time and tap a point for kcal and grams.",
+  "nutritionLoadError": "Could not load nutritional estimates",
+  "nutritionNoData": "Add a nutrition profile, stock quantity, and daily usage to see an estimate.",
+  "nutritionNoPeriodData": "No estimate for this period",
+  "nutritionNoContributions": "No estimated contributions for this period.",
+  "nutritionTotal": "Total per day",
+  "nutritionKcalValue": "{value} kcal",
+  "nutritionGramsValue": "{value} g",
+  "nutritionMacroValue": "{grams} g · {percent}",
+  "@nutritionKcalValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@nutritionGramsValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@nutritionMacroValue": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
   }
 }

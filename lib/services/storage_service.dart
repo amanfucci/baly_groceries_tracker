@@ -6,19 +6,28 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart' as p;
 import '../models/item_model.dart';
+import '../models/nutrition_values.dart';
+import 'json_backup.dart';
 import '../models/shopping_item_model.dart';
 import '../models/item_change_log_model.dart';
 import '../models/log_retention_option.dart';
 
 class StorageService {
   static const String _dbName = 'baly_groceries_tracker.db';
-  static const int _dbVersion = 2;
+  static const int _dbVersion = 4;
 
   // Tables
   static const String _tableName = 'items';
   static const String _shoppingItemsTableName = 'shopping_items';
   static const String _itemChangeLogsTableName = 'item_change_logs';
   static const String _settingsBackupTableName = 'settings_backup';
+  static const _backupTables = {
+    _tableName,
+    _shoppingItemsTableName,
+    _itemChangeLogsTableName,
+    _settingsBackupTableName,
+    'sqlite_sequence',
+  };
 
   // SharedPreferences Keys
   static const String _hasSeededKey = 'has_seeded_default_items';
@@ -37,14 +46,14 @@ class StorageService {
     _db = await _openMainDatabase();
   }
 
+  static Future<String> get databasePath async =>
+      p.join(await getDatabasesPath(), _dbName);
+
   /// Opens the main database connection for the app.
   /// This is the primary connection used in the main isolate.
   Future<Database> _openMainDatabase() async {
-    final dbPath = await getDatabasesPath();
-    final fullPath = p.join(dbPath, _dbName);
-
     return openDatabase(
-      fullPath,
+      await databasePath,
       version: _dbVersion,
       onCreate: _onCreateDatabase,
       onUpgrade: _onUpgradeDatabase,
@@ -53,11 +62,8 @@ class StorageService {
 
   /// Opens a separate database connection for background operations (e.g., Workmanager).
   Future<Database> _openBackgroundDatabase() async {
-    final dbPath = await getDatabasesPath();
-    final fullPath = p.join(dbPath, _dbName);
-
     return openDatabase(
-      fullPath,
+      await databasePath,
       version: _dbVersion,
       onCreate: _onCreateDatabase,
       onUpgrade: _onUpgradeDatabase,
@@ -80,7 +86,11 @@ class StorageService {
         warningThresholdDays INTEGER NOT NULL DEFAULT 10,
         urgentThresholdDays INTEGER NOT NULL DEFAULT 3,
         lastRefreshedAt     TEXT,
-        notes               TEXT
+        notes               TEXT,
+        location            TEXT NOT NULL DEFAULT '',
+        quantity            REAL,
+        dailyUsage          REAL,
+        ${NutritionValues.columns.map((column) => '$column REAL').join(', ')}
       )
     ''');
 
@@ -134,6 +144,20 @@ class StorageService {
       _createSettingsBackupTable(batch);
       await batch.commit(noResult: true);
     }
+    if (oldVersion < 3) {
+      final batch = db.batch();
+      batch.execute("ALTER TABLE $_tableName ADD COLUMN location TEXT NOT NULL DEFAULT ''");
+      batch.execute('ALTER TABLE $_tableName ADD COLUMN quantity REAL');
+      batch.execute('ALTER TABLE $_tableName ADD COLUMN dailyUsage REAL');
+      await batch.commit(noResult: true);
+    }
+    if (oldVersion < 4) {
+      final batch = db.batch();
+      for (final column in NutritionValues.columns) {
+        batch.execute('ALTER TABLE $_tableName ADD COLUMN $column REAL');
+      }
+      await batch.commit(noResult: true);
+    }
   }
 
   void _createSettingsBackupTable(Batch batch) {
@@ -178,37 +202,110 @@ class StorageService {
     }
   }
 
-  Future<void> preparePreferencesForBackup() async {
+  /// Copies a consistent view of the live database into a standalone file.
+  /// The temporary database owns the connection and is the only file written.
+  Future<void> writeBackupSnapshot(String destination, String source) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.reload();
-
-    await _database.transaction((txn) async {
-      await txn.execute('''
-        CREATE TABLE IF NOT EXISTS $_settingsBackupTableName (
-          key   TEXT PRIMARY KEY,
-          type  TEXT NOT NULL,
-          value TEXT NOT NULL
-        )
-      ''');
-      await txn.delete(_settingsBackupTableName);
-
-      for (final key in backupPreferenceKeys) {
-        if (!prefs.containsKey(key)) continue;
-
-        final encoded = _encodePreferenceValue(prefs.get(key));
-        if (encoded == null) continue;
-
-        await txn.insert(
-          _settingsBackupTableName,
-          {
-            'key': key,
-            'type': encoded.type,
-            'value': encoded.value,
-          },
-          conflictAlgorithm: ConflictAlgorithm.replace,
+    final db = await _openSnapshotDatabase(destination);
+    try {
+      await db.execute('ATTACH DATABASE ? AS live', [source]);
+      await db.transaction((txn) async {
+        for (final table in [
+          _tableName,
+          _shoppingItemsTableName,
+          _itemChangeLogsTableName,
+        ]) {
+          // A scheduled backup can run before the first launch after an
+          // upgrade. Copy the source columns by name so newly added columns
+          // in the snapshot receive their schema defaults.
+          final sourceColumns = await txn.rawQuery(
+            'PRAGMA live.table_info($table)',
+          );
+          if (sourceColumns.isEmpty) {
+            throw StateError('Missing backup source table: $table');
+          }
+          final columns = sourceColumns
+              .map((column) => column['name'] as String)
+              .map((name) => '"${name.replaceAll('"', '""')}"')
+              .join(', ');
+          await txn.execute(
+            'INSERT INTO main.$table ($columns) '
+            'SELECT $columns FROM live.$table',
+          );
+        }
+        await txn.delete('sqlite_sequence');
+        await txn.execute(
+          'INSERT INTO main.sqlite_sequence SELECT * FROM live.sqlite_sequence',
         );
-      }
-    });
+        await _writeBackupPreferences(txn, prefs);
+      });
+    } finally {
+      await db.close();
+    }
+  }
+
+  Future<Database> _openSnapshotDatabase(String path) => openDatabase(
+    path,
+    version: _dbVersion,
+    onCreate: _onCreateDatabase,
+    singleInstance: false,
+    onConfigure: (db) async {
+      await db.rawQuery('PRAGMA journal_mode = DELETE');
+    },
+  );
+
+  Future<String> exportBackupJson(String snapshot) async {
+    final db = await openDatabase(snapshot, readOnly: true, singleInstance: false);
+    try {
+      return JsonBackup.encode({
+        for (final table in _backupTables) table: await db.query(table),
+      });
+    } finally {
+      await db.close();
+    }
+  }
+
+  Future<void> importBackupJson(String contents, String destination) async {
+    final tables = JsonBackup.decode(contents, _backupTables);
+    if (tables[_tableName]!.any((row) => row['id'] is! String ||
+        (row['id'] as String).trim().isEmpty)) {
+      throw const FormatException('Invalid inventory item ID');
+    }
+    final db = await _openSnapshotDatabase(destination);
+    try {
+      await db.transaction((txn) async {
+        for (final entry in tables.entries) {
+          if (entry.key == 'sqlite_sequence') {
+            await txn.delete('sqlite_sequence');
+          }
+          final batch = txn.batch();
+          for (final row in entry.value) {
+            batch.insert(entry.key, row);
+          }
+          await batch.commit(noResult: true);
+        }
+      });
+    } finally {
+      await db.close();
+    }
+  }
+
+  Future<void> _writeBackupPreferences(
+    Transaction txn,
+    SharedPreferences prefs,
+  ) async {
+    for (final key in backupPreferenceKeys) {
+      if (!prefs.containsKey(key)) continue;
+      final encoded = _encodePreferenceValue(prefs.get(key));
+      if (encoded == null) continue;
+
+      await txn.insert(_settingsBackupTableName, {
+        'key': key,
+        'type': encoded.type,
+        'value': encoded.value,
+      });
+    }
   }
 
   Future<void> restorePreferencesFromBackup() async {
@@ -507,6 +604,11 @@ class StorageService {
       whereArgs: [itemId],
       orderBy: 'timestamp DESC',
     );
+    return rows.map(ItemChangeLogModel.fromMap).toList();
+  }
+
+  Future<List<ItemChangeLogModel>> getAllItemChangeLogs() async {
+    final rows = await _database.query(_itemChangeLogsTableName, orderBy: 'id');
     return rows.map(ItemChangeLogModel.fromMap).toList();
   }
 

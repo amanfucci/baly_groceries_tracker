@@ -1376,6 +1376,54 @@ abstract class AppLocalizations {
   /// **'النسخ الاحتياطي والاستعادة'**
   String get backupAndRestore;
 
+  /// No description provided for @automaticDailyBackup.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسخ الاحتياطي اليومي التلقائي'**
+  String get automaticDailyBackup;
+
+  /// No description provided for @automaticDailyBackupSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ نسخة يومية في مجلد تختاره'**
+  String get automaticDailyBackupSubtitle;
+
+  /// No description provided for @automaticBackupFolder.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجلد النسخ الاحتياطية'**
+  String get automaticBackupFolder;
+
+  /// No description provided for @automaticBackupChooseFolder.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مجلدًا'**
+  String get automaticBackupChooseFolder;
+
+  /// No description provided for @automaticBackupLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأقصى للنسخ المحفوظة'**
+  String get automaticBackupLimit;
+
+  /// No description provided for @automaticBackupKeepCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, one{الاحتفاظ بنسخة واحدة} two{الاحتفاظ بنسختين} few{الاحتفاظ بـ {count} نسخ} other{الاحتفاظ بـ {count} نسخة}}'**
+  String automaticBackupKeepCount(int count);
+
+  /// No description provided for @automaticBackupInvalidLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل عددًا صحيحًا أكبر من صفر'**
+  String get automaticBackupInvalidLimit;
+
+  /// No description provided for @automaticBackupSettingsError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحديث إعدادات النسخ الاحتياطي التلقائي'**
+  String get automaticBackupSettingsError;
+
   /// Label for creating a backup
   ///
   /// In ar, this message translates to:
@@ -2185,6 +2233,306 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'عدم السؤال مجدداً'**
   String get dontAskAgain;
+
+  /// No description provided for @locationLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع'**
+  String get locationLabel;
+
+  /// No description provided for @locationHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: المخزن، الثلاجة، الحمام'**
+  String get locationHint;
+
+  /// No description provided for @unassignedLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقع غير محدد'**
+  String get unassignedLocation;
+
+  /// No description provided for @quantityAtStockDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية في تاريخ المخزون'**
+  String get quantityAtStockDate;
+
+  /// No description provided for @dailyUsageLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستهلاك اليومي (نفس الوحدة/يوم)'**
+  String get dailyUsageLabel;
+
+  /// No description provided for @quantityRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل كمية غير سالبة'**
+  String get quantityRequired;
+
+  /// No description provided for @positiveUsageRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل استهلاكاً يومياً موجباً أو اترك الحقل فارغاً'**
+  String get positiveUsageRequired;
+
+  /// No description provided for @forecastTooLong.
+  ///
+  /// In ar, this message translates to:
+  /// **'التوقع كبير جداً؛ تحقق من الكمية والاستهلاك اليومي'**
+  String get forecastTooLong;
+
+  /// No description provided for @manualForecastHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا كان الاستهلاك اليومي غير معروف، أدخل عدد الأيام المتوقع يدوياً.'**
+  String get manualForecastHint;
+
+  /// No description provided for @computedForecastLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام المحسوبة حتى النفاد'**
+  String get computedForecastLabel;
+
+  /// No description provided for @unknownUsageLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستهلاك اليومي غير معروف'**
+  String get unknownUsageLabel;
+
+  /// No description provided for @estimatedQuantityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية المقدرة الآن'**
+  String get estimatedQuantityLabel;
+
+  /// No description provided for @newStockQuantityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي الكمية بعد إعادة التعبئة'**
+  String get newStockQuantityLabel;
+
+  /// No description provided for @currentStockQuantityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية المقاسة الآن'**
+  String get currentStockQuantityLabel;
+
+  /// No description provided for @preRefillQuantityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية المقاسة قبل إعادة التعبئة (اختياري)'**
+  String get preRefillQuantityLabel;
+
+  /// No description provided for @refillInferenceHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل المخزون المقاس قبل إعادة التعبئة وبعدها بنفس الوحدة. إذا لم تقس الكمية المتبقية فاتركها فارغة.'**
+  String get refillInferenceHint;
+
+  /// No description provided for @inferredUsageLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستهلاك المستنتج من هذه الفترة'**
+  String get inferredUsageLabel;
+
+  /// No description provided for @noInferenceLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد تقدير صالح للاستهلاك من هذه الفترة؛ سيتم الاحتفاظ بالمعدل المدخل إن وجد.'**
+  String get noInferenceLabel;
+
+  /// No description provided for @refillTotalTooSmall.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب أن يزيد الإجمالي بعد إعادة التعبئة على الكمية قبلها'**
+  String get refillTotalTooSmall;
+
+  /// No description provided for @expectedDepletionLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'النفاد المتوقع'**
+  String get expectedDepletionLabel;
+
+  /// No description provided for @stockDateExplanation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشير الكمية والتوقع إلى تاريخ المخزون المحدد. استخدم نفس الوحدة للكمية والاستهلاك اليومي.'**
+  String get stockDateExplanation;
+
+  /// No description provided for @locationRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل موقعاً'**
+  String get locationRequired;
+
+  /// No description provided for @nutritionTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'العناصر الغذائية'**
+  String get nutritionTab;
+
+  /// No description provided for @macrosTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'المغذيات الكبرى'**
+  String get macrosTab;
+
+  /// No description provided for @nutritionProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف الغذائي'**
+  String get nutritionProfile;
+
+  /// No description provided for @nutritionPerUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل القيم لوحدة واحدة من المخزون. اترك الحقول الأربعة فارغة للتخطي.'**
+  String get nutritionPerUnit;
+
+  /// No description provided for @nutritionKcal.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعرات الحرارية'**
+  String get nutritionKcal;
+
+  /// No description provided for @nutritionProtein.
+  ///
+  /// In ar, this message translates to:
+  /// **'البروتين'**
+  String get nutritionProtein;
+
+  /// No description provided for @nutritionFat.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدهون'**
+  String get nutritionFat;
+
+  /// No description provided for @nutritionCarbs.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكربوهيدرات'**
+  String get nutritionCarbs;
+
+  /// No description provided for @nutritionFatGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدهون (غ)'**
+  String get nutritionFatGrams;
+
+  /// No description provided for @nutritionCarbsGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكربوهيدرات (غ)'**
+  String get nutritionCarbsGrams;
+
+  /// No description provided for @nutritionProteinGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'البروتين (غ)'**
+  String get nutritionProteinGrams;
+
+  /// No description provided for @nutritionIncompleteProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل القيم الغذائية الأربعة أو اترك الحقول الأربعة فارغة'**
+  String get nutritionIncompleteProfile;
+
+  /// No description provided for @nutritionInvalidValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل عددًا يساوي صفرًا أو أكثر'**
+  String get nutritionInvalidValue;
+
+  /// No description provided for @nutritionDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم'**
+  String get nutritionDay;
+
+  /// No description provided for @nutritionWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوع'**
+  String get nutritionWeek;
+
+  /// No description provided for @nutritionMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهر'**
+  String get nutritionMonth;
+
+  /// No description provided for @nutritionPreviousPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة السابقة'**
+  String get nutritionPreviousPeriod;
+
+  /// No description provided for @nutritionNextPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة التالية'**
+  String get nutritionNextPeriod;
+
+  /// No description provided for @nutritionDailyAverage.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتوسط اليومي المقدّر'**
+  String get nutritionDailyAverage;
+
+  /// No description provided for @nutritionEstimateDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدير مبني على استخدام المخزون. مرّر عبر الفترات واضغط على نقطة لعرض السعرات والغرامات.'**
+  String get nutritionEstimateDescription;
+
+  /// No description provided for @nutritionLoadError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل التقديرات الغذائية'**
+  String get nutritionLoadError;
+
+  /// No description provided for @nutritionNoData.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف ملفًا غذائيًا وكمية المخزون والاستهلاك اليومي لعرض تقدير.'**
+  String get nutritionNoData;
+
+  /// No description provided for @nutritionNoPeriodData.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد تقدير لهذه الفترة'**
+  String get nutritionNoPeriodData;
+
+  /// No description provided for @nutritionNoContributions.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مساهمات مقدّرة لهذه الفترة.'**
+  String get nutritionNoContributions;
+
+  /// No description provided for @nutritionTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجمالي يوميًا'**
+  String get nutritionTotal;
+
+  /// No description provided for @nutritionKcalValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{value} سعرة حرارية'**
+  String nutritionKcalValue(String value);
+
+  /// No description provided for @nutritionGramsValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{value} غ'**
+  String nutritionGramsValue(String value);
+
+  /// No description provided for @nutritionMacroValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{grams} غ · {percent}'**
+  String nutritionMacroValue(String grams, String percent);
 }
 
 class _AppLocalizationsDelegate

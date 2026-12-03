@@ -741,6 +741,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupAndRestore => 'النسخ الاحتياطي والاستعادة';
 
   @override
+  String get automaticDailyBackup => 'النسخ الاحتياطي اليومي التلقائي';
+
+  @override
+  String get automaticDailyBackupSubtitle => 'احفظ نسخة يومية في مجلد تختاره';
+
+  @override
+  String get automaticBackupFolder => 'مجلد النسخ الاحتياطية';
+
+  @override
+  String get automaticBackupChooseFolder => 'اختر مجلدًا';
+
+  @override
+  String get automaticBackupLimit => 'الحد الأقصى للنسخ المحفوظة';
+
+  @override
+  String automaticBackupKeepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الاحتفاظ بـ $count نسخة',
+      few: 'الاحتفاظ بـ $count نسخ',
+      two: 'الاحتفاظ بنسختين',
+      one: 'الاحتفاظ بنسخة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get automaticBackupInvalidLimit => 'أدخل عددًا صحيحًا أكبر من صفر';
+
+  @override
+  String get automaticBackupSettingsError =>
+      'تعذّر تحديث إعدادات النسخ الاحتياطي التلقائي';
+
+  @override
   String get createBackup => 'إنشاء نسخة احتياطية';
 
   @override
@@ -1205,4 +1240,172 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dontAskAgain => 'عدم السؤال مجدداً';
+
+  @override
+  String get locationLabel => 'الموقع';
+
+  @override
+  String get locationHint => 'مثلاً: المخزن، الثلاجة، الحمام';
+
+  @override
+  String get unassignedLocation => 'موقع غير محدد';
+
+  @override
+  String get quantityAtStockDate => 'الكمية في تاريخ المخزون';
+
+  @override
+  String get dailyUsageLabel => 'الاستهلاك اليومي (نفس الوحدة/يوم)';
+
+  @override
+  String get quantityRequired => 'أدخل كمية غير سالبة';
+
+  @override
+  String get positiveUsageRequired =>
+      'أدخل استهلاكاً يومياً موجباً أو اترك الحقل فارغاً';
+
+  @override
+  String get forecastTooLong =>
+      'التوقع كبير جداً؛ تحقق من الكمية والاستهلاك اليومي';
+
+  @override
+  String get manualForecastHint =>
+      'إذا كان الاستهلاك اليومي غير معروف، أدخل عدد الأيام المتوقع يدوياً.';
+
+  @override
+  String get computedForecastLabel => 'الأيام المحسوبة حتى النفاد';
+
+  @override
+  String get unknownUsageLabel => 'الاستهلاك اليومي غير معروف';
+
+  @override
+  String get estimatedQuantityLabel => 'الكمية المقدرة الآن';
+
+  @override
+  String get newStockQuantityLabel => 'إجمالي الكمية بعد إعادة التعبئة';
+
+  @override
+  String get currentStockQuantityLabel => 'الكمية المقاسة الآن';
+
+  @override
+  String get preRefillQuantityLabel =>
+      'الكمية المقاسة قبل إعادة التعبئة (اختياري)';
+
+  @override
+  String get refillInferenceHint =>
+      'أدخل المخزون المقاس قبل إعادة التعبئة وبعدها بنفس الوحدة. إذا لم تقس الكمية المتبقية فاتركها فارغة.';
+
+  @override
+  String get inferredUsageLabel => 'الاستهلاك المستنتج من هذه الفترة';
+
+  @override
+  String get noInferenceLabel =>
+      'لا يوجد تقدير صالح للاستهلاك من هذه الفترة؛ سيتم الاحتفاظ بالمعدل المدخل إن وجد.';
+
+  @override
+  String get refillTotalTooSmall =>
+      'يجب أن يزيد الإجمالي بعد إعادة التعبئة على الكمية قبلها';
+
+  @override
+  String get expectedDepletionLabel => 'النفاد المتوقع';
+
+  @override
+  String get stockDateExplanation =>
+      'تشير الكمية والتوقع إلى تاريخ المخزون المحدد. استخدم نفس الوحدة للكمية والاستهلاك اليومي.';
+
+  @override
+  String get locationRequired => 'أدخل موقعاً';
+
+  @override
+  String get nutritionTab => 'العناصر الغذائية';
+
+  @override
+  String get macrosTab => 'المغذيات الكبرى';
+
+  @override
+  String get nutritionProfile => 'الملف الغذائي';
+
+  @override
+  String get nutritionPerUnit =>
+      'أدخل القيم لوحدة واحدة من المخزون. اترك الحقول الأربعة فارغة للتخطي.';
+
+  @override
+  String get nutritionKcal => 'السعرات الحرارية';
+
+  @override
+  String get nutritionProtein => 'البروتين';
+
+  @override
+  String get nutritionFat => 'الدهون';
+
+  @override
+  String get nutritionCarbs => 'الكربوهيدرات';
+
+  @override
+  String get nutritionFatGrams => 'الدهون (غ)';
+
+  @override
+  String get nutritionCarbsGrams => 'الكربوهيدرات (غ)';
+
+  @override
+  String get nutritionProteinGrams => 'البروتين (غ)';
+
+  @override
+  String get nutritionIncompleteProfile =>
+      'أدخل القيم الغذائية الأربعة أو اترك الحقول الأربعة فارغة';
+
+  @override
+  String get nutritionInvalidValue => 'أدخل عددًا يساوي صفرًا أو أكثر';
+
+  @override
+  String get nutritionDay => 'يوم';
+
+  @override
+  String get nutritionWeek => 'أسبوع';
+
+  @override
+  String get nutritionMonth => 'شهر';
+
+  @override
+  String get nutritionPreviousPeriod => 'الفترة السابقة';
+
+  @override
+  String get nutritionNextPeriod => 'الفترة التالية';
+
+  @override
+  String get nutritionDailyAverage => 'المتوسط اليومي المقدّر';
+
+  @override
+  String get nutritionEstimateDescription =>
+      'التقدير مبني على استخدام المخزون. مرّر عبر الفترات واضغط على نقطة لعرض السعرات والغرامات.';
+
+  @override
+  String get nutritionLoadError => 'تعذّر تحميل التقديرات الغذائية';
+
+  @override
+  String get nutritionNoData =>
+      'أضف ملفًا غذائيًا وكمية المخزون والاستهلاك اليومي لعرض تقدير.';
+
+  @override
+  String get nutritionNoPeriodData => 'لا يوجد تقدير لهذه الفترة';
+
+  @override
+  String get nutritionNoContributions => 'لا توجد مساهمات مقدّرة لهذه الفترة.';
+
+  @override
+  String get nutritionTotal => 'الإجمالي يوميًا';
+
+  @override
+  String nutritionKcalValue(String value) {
+    return '$value سعرة حرارية';
+  }
+
+  @override
+  String nutritionGramsValue(String value) {
+    return '$value غ';
+  }
+
+  @override
+  String nutritionMacroValue(String grams, String percent) {
+    return '$grams غ · $percent';
+  }
 }

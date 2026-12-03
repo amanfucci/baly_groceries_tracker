@@ -742,6 +742,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupAndRestore => 'Backup & Restore';
 
   @override
+  String get automaticDailyBackup => 'Automatic daily backup';
+
+  @override
+  String get automaticDailyBackupSubtitle =>
+      'Save a daily copy in a folder you choose';
+
+  @override
+  String get automaticBackupFolder => 'Backup folder';
+
+  @override
+  String get automaticBackupChooseFolder => 'Choose a folder';
+
+  @override
+  String get automaticBackupLimit => 'Maximum backups to keep';
+
+  @override
+  String automaticBackupKeepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Keep $count backups',
+      one: 'Keep 1 backup',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get automaticBackupInvalidLimit =>
+      'Enter a whole number greater than zero';
+
+  @override
+  String get automaticBackupSettingsError =>
+      'Could not update automatic backup settings';
+
+  @override
   String get createBackup => 'Create Backup';
 
   @override
@@ -1208,4 +1243,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dontAskAgain => 'Don\'t ask again';
+
+  @override
+  String get locationLabel => 'Location';
+
+  @override
+  String get locationHint => 'e.g. Pantry, Fridge, Bathroom';
+
+  @override
+  String get unassignedLocation => 'Unassigned location';
+
+  @override
+  String get quantityAtStockDate => 'Quantity at stock date';
+
+  @override
+  String get dailyUsageLabel => 'Daily usage (same units/day)';
+
+  @override
+  String get quantityRequired => 'Enter a non-negative quantity';
+
+  @override
+  String get positiveUsageRequired =>
+      'Enter a positive daily usage or leave it blank';
+
+  @override
+  String get forecastTooLong =>
+      'Forecast is too large; check quantity and daily usage';
+
+  @override
+  String get manualForecastHint =>
+      'If daily usage is unknown, enter estimated days manually.';
+
+  @override
+  String get computedForecastLabel => 'Calculated depletion days';
+
+  @override
+  String get unknownUsageLabel => 'Daily usage unknown';
+
+  @override
+  String get estimatedQuantityLabel => 'Estimated quantity now';
+
+  @override
+  String get newStockQuantityLabel => 'Total quantity after refill';
+
+  @override
+  String get currentStockQuantityLabel => 'Measured quantity now';
+
+  @override
+  String get preRefillQuantityLabel =>
+      'Measured quantity before refill (optional)';
+
+  @override
+  String get refillInferenceHint =>
+      'Enter measured stock before and after refilling in the same units. If you did not measure the remaining stock, leave it blank.';
+
+  @override
+  String get inferredUsageLabel => 'Usage inferred from this interval';
+
+  @override
+  String get noInferenceLabel =>
+      'No valid usage estimate from this interval; keeping the entered rate, if any.';
+
+  @override
+  String get refillTotalTooSmall =>
+      'Total after refill must exceed the quantity before refill';
+
+  @override
+  String get expectedDepletionLabel => 'Expected depletion';
+
+  @override
+  String get stockDateExplanation =>
+      'Quantity and forecast refer to the selected stock date. Use the same unit for quantity and daily usage.';
+
+  @override
+  String get locationRequired => 'Enter a location';
+
+  @override
+  String get nutritionTab => 'Nutrients';
+
+  @override
+  String get macrosTab => 'Macros';
+
+  @override
+  String get nutritionProfile => 'Nutrition profile';
+
+  @override
+  String get nutritionPerUnit =>
+      'Enter values for one unit of tracked stock. Leave all four fields blank to skip.';
+
+  @override
+  String get nutritionKcal => 'Calories (kcal)';
+
+  @override
+  String get nutritionProtein => 'Protein';
+
+  @override
+  String get nutritionFat => 'Fat';
+
+  @override
+  String get nutritionCarbs => 'Carbohydrates';
+
+  @override
+  String get nutritionFatGrams => 'Fat (g)';
+
+  @override
+  String get nutritionCarbsGrams => 'Carbohydrates (g)';
+
+  @override
+  String get nutritionProteinGrams => 'Protein (g)';
+
+  @override
+  String get nutritionIncompleteProfile =>
+      'Fill in all four nutrition values, or leave all four blank';
+
+  @override
+  String get nutritionInvalidValue => 'Enter a number of zero or more';
+
+  @override
+  String get nutritionDay => 'Day';
+
+  @override
+  String get nutritionWeek => 'Week';
+
+  @override
+  String get nutritionMonth => 'Month';
+
+  @override
+  String get nutritionPreviousPeriod => 'Previous period';
+
+  @override
+  String get nutritionNextPeriod => 'Next period';
+
+  @override
+  String get nutritionDailyAverage => 'Estimated daily average';
+
+  @override
+  String get nutritionEstimateDescription =>
+      'Estimated from stock usage. Scroll through time and tap a point for kcal and grams.';
+
+  @override
+  String get nutritionLoadError => 'Could not load nutritional estimates';
+
+  @override
+  String get nutritionNoData =>
+      'Add a nutrition profile, stock quantity, and daily usage to see an estimate.';
+
+  @override
+  String get nutritionNoPeriodData => 'No estimate for this period';
+
+  @override
+  String get nutritionNoContributions =>
+      'No estimated contributions for this period.';
+
+  @override
+  String get nutritionTotal => 'Total per day';
+
+  @override
+  String nutritionKcalValue(String value) {
+    return '$value kcal';
+  }
+
+  @override
+  String nutritionGramsValue(String value) {
+    return '$value g';
+  }
+
+  @override
+  String nutritionMacroValue(String grams, String percent) {
+    return '$grams g · $percent';
+  }
 }

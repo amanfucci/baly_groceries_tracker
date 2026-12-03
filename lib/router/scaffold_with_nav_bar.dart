@@ -62,6 +62,16 @@ class ScaffoldWithNavBar extends StatelessWidget {
             label: context.loc.mainNavShoppingLabel,
             tooltip: context.loc.mainNavShoppingTooltip,
           ),
+          NavigationDestination(
+            icon: Icon(Icons.show_chart, color: cs.outline),
+            selectedIcon: Icon(Icons.show_chart, color: cs.primary),
+            label: context.loc.nutritionTab,
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.pie_chart_outline, color: cs.outline),
+            selectedIcon: Icon(Icons.pie_chart, color: cs.primary),
+            label: context.loc.macrosTab,
+          ),
         ],
       ),
     );

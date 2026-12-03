@@ -2,9 +2,9 @@
 
 Verified repository snapshot on 2026-12-03. The feature tip identifies the source immediately before this documentation commit. Use Git to resolve the current tip.
 
-- Branch for this copy is `main`.
-- Verified feature tip is `e63272d29f91c1d7d3ca01720e5a032db670bdf1`.
-- Implementation for this branch. Upstream-derived baseline. Inventory, reminders, shopping, history, and manual SQLite backups. Schema v2. Fork-specific location, scheduled backup, nutrition, and JSON features are developed elsewhere.
+- Branch for this copy is `feature/automatic-daily-backup`.
+- Verified feature tip is `454d7c3c1eff449d4d8697f2b906a4a553c1ec90`.
+- Implementation for this branch. Combined location/depletion, scheduled backup, nutrition profiles, Nutrients and Macros tabs, and manual/automatic JSON exports with legacy SQLite restore. Schema v4.
 
 ## Branch inventory and evidence
 

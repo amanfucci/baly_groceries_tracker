@@ -10,6 +10,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/log_retention_option.dart';
 import '../../providers/locale_provider.dart';
 import '../../providers/storage_service_provider.dart';
+import '../../providers/nutrition_provider.dart';
 import '../../services/backup_service.dart';
 import 'widgets/widgets.dart';
 
@@ -47,8 +48,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _handleBackup() async {
     setState(() => _isProcessing = true);
     try {
-      final storage = ref.read(storageServiceProvider);
-      await BackupService.runBackup(storage);
+      await BackupService.runBackup();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.loc.backupSuccess)),
@@ -232,6 +232,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
     if (deletedCount > 0) {
       ref.invalidate(itemHistoryProvider);
+      ref.invalidate(nutritionProvider);
     }
 
     if (!mounted) return;

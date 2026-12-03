@@ -1229,6 +1229,22 @@
     "description": "Backup & Restore section title"
   },
 
+  "automaticDailyBackup": "النسخ الاحتياطي اليومي التلقائي",
+  "automaticDailyBackupSubtitle": "احفظ نسخة يومية في مجلد تختاره",
+  "automaticBackupFolder": "مجلد النسخ الاحتياطية",
+  "automaticBackupChooseFolder": "اختر مجلدًا",
+  "automaticBackupLimit": "الحد الأقصى للنسخ المحفوظة",
+  "automaticBackupKeepCount": "{count, plural, one{الاحتفاظ بنسخة واحدة} two{الاحتفاظ بنسختين} few{الاحتفاظ بـ {count} نسخ} other{الاحتفاظ بـ {count} نسخة}}",
+  "automaticBackupInvalidLimit": "أدخل عددًا صحيحًا أكبر من صفر",
+  "automaticBackupSettingsError": "تعذّر تحديث إعدادات النسخ الاحتياطي التلقائي",
+  "@automaticBackupKeepCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
   "createBackup": "إنشاء نسخة احتياطية",
   "@createBackup": {
     "description": "Label for creating a backup"
@@ -1976,5 +1992,79 @@
   "dontAskAgain": "عدم السؤال مجدداً",
   "@dontAskAgain": {
     "description": "Button label to prevent showing banner again"
+  },
+  "locationLabel": "الموقع",
+  "locationHint": "مثلاً: المخزن، الثلاجة، الحمام",
+  "unassignedLocation": "موقع غير محدد",
+  "quantityAtStockDate": "الكمية في تاريخ المخزون",
+  "dailyUsageLabel": "الاستهلاك اليومي (نفس الوحدة/يوم)",
+  "quantityRequired": "أدخل كمية غير سالبة",
+  "positiveUsageRequired": "أدخل استهلاكاً يومياً موجباً أو اترك الحقل فارغاً",
+  "forecastTooLong": "التوقع كبير جداً؛ تحقق من الكمية والاستهلاك اليومي",
+  "manualForecastHint": "إذا كان الاستهلاك اليومي غير معروف، أدخل عدد الأيام المتوقع يدوياً.",
+  "computedForecastLabel": "الأيام المحسوبة حتى النفاد",
+  "unknownUsageLabel": "الاستهلاك اليومي غير معروف",
+  "estimatedQuantityLabel": "الكمية المقدرة الآن",
+  "newStockQuantityLabel": "إجمالي الكمية بعد إعادة التعبئة",
+  "currentStockQuantityLabel": "الكمية المقاسة الآن",
+  "preRefillQuantityLabel": "الكمية المقاسة قبل إعادة التعبئة (اختياري)",
+  "refillInferenceHint": "أدخل المخزون المقاس قبل إعادة التعبئة وبعدها بنفس الوحدة. إذا لم تقس الكمية المتبقية فاتركها فارغة.",
+  "inferredUsageLabel": "الاستهلاك المستنتج من هذه الفترة",
+  "noInferenceLabel": "لا يوجد تقدير صالح للاستهلاك من هذه الفترة؛ سيتم الاحتفاظ بالمعدل المدخل إن وجد.",
+  "refillTotalTooSmall": "يجب أن يزيد الإجمالي بعد إعادة التعبئة على الكمية قبلها",
+  "expectedDepletionLabel": "النفاد المتوقع",
+  "stockDateExplanation": "تشير الكمية والتوقع إلى تاريخ المخزون المحدد. استخدم نفس الوحدة للكمية والاستهلاك اليومي.",
+  "locationRequired": "أدخل موقعاً",
+  "nutritionTab": "العناصر الغذائية",
+  "macrosTab": "المغذيات الكبرى",
+  "nutritionProfile": "الملف الغذائي",
+  "nutritionPerUnit": "أدخل القيم لوحدة واحدة من المخزون. اترك الحقول الأربعة فارغة للتخطي.",
+  "nutritionKcal": "السعرات الحرارية",
+  "nutritionProtein": "البروتين",
+  "nutritionFat": "الدهون",
+  "nutritionCarbs": "الكربوهيدرات",
+  "nutritionFatGrams": "الدهون (غ)",
+  "nutritionCarbsGrams": "الكربوهيدرات (غ)",
+  "nutritionProteinGrams": "البروتين (غ)",
+  "nutritionIncompleteProfile": "أدخل القيم الغذائية الأربعة أو اترك الحقول الأربعة فارغة",
+  "nutritionInvalidValue": "أدخل عددًا يساوي صفرًا أو أكثر",
+  "nutritionDay": "يوم",
+  "nutritionWeek": "أسبوع",
+  "nutritionMonth": "شهر",
+  "nutritionPreviousPeriod": "الفترة السابقة",
+  "nutritionNextPeriod": "الفترة التالية",
+  "nutritionDailyAverage": "المتوسط اليومي المقدّر",
+  "nutritionEstimateDescription": "التقدير مبني على استخدام المخزون. مرّر عبر الفترات واضغط على نقطة لعرض السعرات والغرامات.",
+  "nutritionLoadError": "تعذّر تحميل التقديرات الغذائية",
+  "nutritionNoData": "أضف ملفًا غذائيًا وكمية المخزون والاستهلاك اليومي لعرض تقدير.",
+  "nutritionNoPeriodData": "لا يوجد تقدير لهذه الفترة",
+  "nutritionNoContributions": "لا توجد مساهمات مقدّرة لهذه الفترة.",
+  "nutritionTotal": "الإجمالي يوميًا",
+  "nutritionKcalValue": "{value} سعرة حرارية",
+  "nutritionGramsValue": "{value} غ",
+  "nutritionMacroValue": "{grams} غ · {percent}",
+  "@nutritionKcalValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@nutritionGramsValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@nutritionMacroValue": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
   }
 }

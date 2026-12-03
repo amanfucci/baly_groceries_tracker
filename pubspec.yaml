@@ -21,6 +21,8 @@ dependencies:
   path: ^1.9.0
   path_provider: ^2.1.6
   flutter_file_dialog: ^3.3.1
+  automatic_backup_android:
+    path: packages/automatic_backup_android
   restart_app: ^1.8.3
 
   flutter_local_notifications: ^22.0.1

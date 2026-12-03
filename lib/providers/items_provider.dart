@@ -5,6 +5,7 @@ import 'package:baly_groceries_tracker/providers/storage_service_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 import '../models/item_model.dart';
+import '../models/nutrition_values.dart';
 import '../services/storage_service.dart';
 import '../models/item_change_log_model.dart';
 import 'item_history_provider.dart';
@@ -44,6 +45,10 @@ class ItemsNotifier extends _$ItemsNotifier {
     required String name,
     required String quantityDescription,
     required int expectedDays,
+    String location = '',
+    double? quantity,
+    double? dailyUsage,
+    NutritionValues? nutrition,
     String? notes,
     int warningThresholdDays = 10,
     int urgentThresholdDays = 3,
@@ -57,6 +62,10 @@ class ItemsNotifier extends _$ItemsNotifier {
       name: name,
       quantityDescription: quantityDescription,
       expectedDays: expectedDays,
+      location: location,
+      quantity: quantity,
+      dailyUsage: dailyUsage,
+      nutrition: nutrition,
       createdAt: now,
       warningThresholdDays: warningThresholdDays,
       urgentThresholdDays: urgentThresholdDays,
