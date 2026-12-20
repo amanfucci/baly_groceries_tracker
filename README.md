@@ -30,6 +30,8 @@ from [the fork’s releases](https://github.com/amanfucci/baly_groceries_tracker
 The fork’s release contains source archives. See the [trademark policy](TRADEMARK.md)
 for the requirements that apply to distributing a modified Android build.
 
+The fork changes were co-authored by [@amanfucci](https://github.com/amanfucci).
+
 ## Original app downloads
 
 The download links below are for the upstream app.
