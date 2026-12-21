@@ -1,6 +1,6 @@
 # Baly Groceries Tracker
 
-[![License](https://img.shields.io/badge/license-MIT-4CAF50.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-AGPL%20v3-4CAF50.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](android/)
 [![Flutter](https://img.shields.io/badge/flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev)
@@ -252,6 +252,6 @@ To help keep the review process smooth, please keep pull requests focused and in
 
 ## License & Trademark
 
-The source code of this project is licensed under the **MIT License**. For the full license text, see the [LICENSE](LICENSE) file.
+This modified downstream source is licensed under the [GNU Affero General Public License, version 3](LICENSE) (AGPL-3.0-only) as of 2026-12-21. The inherited upstream source remains available under its original [MIT license and copyright notice](licenses/MIT.txt). The bundled Tajawal fonts retain their separate [SIL Open Font License 1.1](fonts/Tajawal/OFL.txt) terms.
 
-The application name, logo, app icon, and other branding assets are **not** covered by the MIT License. Their use is governed by the [Trademark Policy](TRADEMARK.md).
+The downstream AGPL grant covers code. Use of the original Baly application name, logo, icon, and other branding assets is governed by the [upstream trademark policy](TRADEMARK.md).

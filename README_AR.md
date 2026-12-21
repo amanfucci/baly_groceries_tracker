@@ -3,7 +3,7 @@
 # Baly Groceries Tracker
 <br>
 
-[![License](https://img.shields.io/badge/license-MIT-4CAF50.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-AGPL%20v3-4CAF50.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](android/)
 [![Flutter](https://img.shields.io/badge/flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev)
@@ -178,7 +178,7 @@
 
 <li>
 
-[الرخصة والعلامة التجارية (License & Trademark)](README.md#license--trademark)
+تُرخَّص الشفرة المصدرية لهذه النسخة المعدَّلة بموجب [رخصة غنو أفيرو العمومية، الإصدار الثالث](LICENSE). تبقى الشفرة الموروثة من المشروع الأصلي متاحة بموجب [رخصة MIT وإشعار حقوق النشر الأصلي](licenses/MIT.txt). تخضع العلامة التجارية [لسياسة المشروع الأصلي](TRADEMARK.md)، وتبقى خطوط تجوّل خاضعة [لرخصة SIL للخطوط المفتوحة، الإصدار 1.1](fonts/Tajawal/OFL.txt).
 </li>
 
 </ul>
