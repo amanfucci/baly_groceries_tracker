@@ -251,7 +251,7 @@ abstract class AppLocalizations {
   /// App title shown in the home app bar
   ///
   /// In ar, this message translates to:
-  /// **'Baly Groceries Tracker'**
+  /// **'ShelfTally'**
   String get appTitle;
 
   /// Menu item text for opening the about dialog
@@ -1307,7 +1307,7 @@ abstract class AppLocalizations {
   /// Error snackbar when battery settings can't be opened
   ///
   /// In ar, this message translates to:
-  /// **'تعذر فتح الإعدادات تلقائيًا. لضمان ظهور الاشعارات التذكيرية يرجى الذهاب إلى الإعدادات > التطبيقات > تطبيقنا > البطارية > السماح بالتشغيل في الخلفية'**
+  /// **'تعذر فتح الإعدادات تلقائيًا. لضمان ظهور الاشعارات التذكيرية يرجى الذهاب إلى الإعدادات > التطبيقات > ShelfTally > البطارية > السماح بالتشغيل في الخلفية'**
   String get batterySnackBarError;
 
   /// Notification channel name

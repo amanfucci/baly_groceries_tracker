@@ -1,4 +1,4 @@
-package com.baly_groceries_tracker.automatic_backup
+package io.github.amanfucci.shelftally.automatic_backup
 
 import android.content.ContentResolver
 import android.net.Uri
@@ -83,8 +83,8 @@ internal class BackupDocuments(private val resolver: ContentResolver, private va
     private data class Child(val uri: Uri, val name: String, val isDirectory: Boolean)
 
     private companion object {
-        const val folderName = "Baly Groceries Tracker Backups"
-        const val backupPrefix = "baly_groceries_tracker_auto_"
+        const val folderName = "ShelfTally Backups"
+        const val backupPrefix = "shelftally_auto_"
         const val pendingName = "${backupPrefix}pending"
         val backupFilePattern = Regex("${backupPrefix}[0-9]{4}-[0-9]{2}-[0-9]{2}\\.(db|json)")
     }

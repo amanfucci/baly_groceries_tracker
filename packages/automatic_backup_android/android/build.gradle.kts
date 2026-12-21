@@ -7,7 +7,7 @@ if (findProperty("android.builtInKotlin") == "false") {
 }
 
 android {
-    namespace = "com.baly_groceries_tracker.automatic_backup"
+    namespace = "io.github.amanfucci.shelftally.automatic_backup"
     compileSdk = 36
 
     defaultConfig {

@@ -1,4 +1,4 @@
-package com.baly_groceries_tracker.app
+package io.github.amanfucci.shelftally
 
 import android.content.Context
 import android.os.Build
@@ -9,7 +9,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity: FlutterActivity() {
-    private val BATTERY_CHANNEL = "com.baly_groceries_tracker.app/battery_optimization"
+    private val BATTERY_CHANNEL = "io.github.amanfucci.shelftally/battery_optimization"
 
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)

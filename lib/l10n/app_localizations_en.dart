@@ -94,7 +94,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusUrgent => 'Urgent';
 
   @override
-  String get appTitle => 'Baly Groceries Tracker';
+  String get appTitle => 'ShelfTally';
 
   @override
   String get aboutLabel => 'About';
@@ -705,7 +705,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get batterySnackBarError =>
-      'Could not open settings automatically. To ensure reminder notifications appear, go to Settings > Apps > Baly Groceries Tracker > Battery > Allow background activity';
+      'Could not open settings automatically. To ensure reminder notifications appear, go to Settings > Apps > ShelfTally > Battery > Allow background activity';
 
   @override
   String get notificationChannelName => 'Daily Summary';

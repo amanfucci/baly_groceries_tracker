@@ -1,4 +1,4 @@
-package com.baly_groceries_tracker.automatic_backup
+package io.github.amanfucci.shelftally.automatic_backup
 
 import android.app.Activity
 import android.content.ContentResolver
@@ -24,7 +24,7 @@ class AutomaticBackupPlugin : FlutterPlugin, ActivityAware, ActivityResultListen
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         resolver = binding.applicationContext.contentResolver
-        channel = MethodChannel(binding.binaryMessenger, "com.baly_groceries_tracker.app/automatic_backup")
+        channel = MethodChannel(binding.binaryMessenger, "io.github.amanfucci.shelftally/automatic_backup")
         channel.setMethodCallHandler(::onMethodCall)
     }
 

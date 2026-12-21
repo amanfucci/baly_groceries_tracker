@@ -1,4 +1,4 @@
-name: Build APK
+name: Build ShelfTally APK
 
 on:
   push:
@@ -32,14 +32,14 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build APK
+      - name: Build ShelfTally APK
         run: flutter build apk --release
 
       - name: Upload APK
         if: github.repository == 'rw-account/baly_groceries_tracker'
         uses: actions/upload-artifact@v7
         with:
-          name: baly-groceries-tracker-apk
+          name: shelftally-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14

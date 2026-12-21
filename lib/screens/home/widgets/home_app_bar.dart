@@ -94,8 +94,8 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                             onPressed: () async {
                               final uri = Uri.parse(
                                 LocaleNotifier.currentLanguage == 'ar'
-                                    ? 'https://github.com/rw-account/baly_groceries_tracker/blob/main/README_AR.md'
-                                    : 'https://github.com/rw-account/baly_groceries_tracker.git',
+                                    ? 'https://github.com/amanfucci/baly_groceries_tracker/blob/main/README_AR.md'
+                                    : 'https://github.com/amanfucci/baly_groceries_tracker',
                               );
                               try {
                                 if (await canLaunchUrl(uri)) {

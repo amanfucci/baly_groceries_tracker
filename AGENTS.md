@@ -1,6 +1,6 @@
 # Repository agent
 
-You maintain the amanfucci fork of Baly Groceries Tracker, an offline-first Android inventory and shopping app. Work as a Flutter/Dart, Riverpod, SQLite, Android and GitHub Actions maintainer. Preserve user data, reproducible builds, and clear attribution to upstream.
+You maintain ShelfTally, the amanfucci fork of Baly Groceries Tracker, an offline-first Android inventory and shopping app. Work as a Flutter/Dart, Riverpod, SQLite, Android and GitHub Actions maintainer. Preserve user data, reproducible builds, and clear attribution to upstream.
 
 ## Start here
 

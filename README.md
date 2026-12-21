@@ -1,4 +1,6 @@
-# Baly Groceries Tracker
+# ShelfTally
+
+<img src="assets/icons/icon.png" alt="ShelfTally icon" width="96">
 
 [![License](https://img.shields.io/badge/license-AGPL%20v3-4CAF50.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](android/)
@@ -22,29 +24,24 @@ This reduces waste, lowers the risk of financial strain caused by poor planning,
 
 Perfect for families and anyone seeking a better, more organized life.
 
-## Fork source release
+## Project history
 
-Version 1.2.0 combines storage locations and depletion forecasts, scheduled
-backups, nutrition profiles, and JSON backup/restore. Get the tagged source
-from [the fork’s releases](https://github.com/amanfucci/baly_groceries_tracker/releases).
-The fork’s release contains source archives. See the [trademark policy](TRADEMARK.md)
-for the requirements that apply to distributing a modified Android build.
+ShelfTally is a separate Android app based on Ramy Waheeb’s
+[Baly Groceries Tracker](https://github.com/rw-account/baly_groceries_tracker).
+Its application ID is `io.github.amanfucci.shelftally`. The builds and names
+of the original app are documented upstream.
 
-## Original app downloads
+The earlier fork's [v1.2.0 source release](https://github.com/amanfucci/baly_groceries_tracker/releases/tag/v1.2.0)
+predates the ShelfTally identity. It combines storage locations and depletion
+forecasts, scheduled backups, nutrition profiles, and JSON backup/restore.
 
-The download links below are for the upstream app.
+### Move existing inventory to ShelfTally
 
-<div align="center">
-  <a href="https://baly-groceries-tracker.en.uptodown.com/android">
-    <img src="https://stc.utdstc.com/img/mediakit/download-gio-big.png" alt="Get it on Uptodown" height="49">
-  </a><br><br>
-  <a href="https://f-droid.org/en/packages/com.baly_groceries_tracker.app/">
-    <img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="70">
-  </a><br><br>
-  <a href="https://github.com/rw-account/baly_groceries_tracker/releases/latest">
-    <img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="70">
-  </a>
-</div>
+Export a backup from the original app before changing apps. Install ShelfTally
+alongside it, then use **Settings → Backup & Restore → Restore Backup** to
+import the JSON or legacy SQLite file. The two apps have separate data and
+scheduled backups. Choose a destination in ShelfTally if you want to enable
+automatic backups there.
 
 ## Key Features
 
@@ -96,8 +93,8 @@ All your data is stored locally on your device, and the app works fully offline,
 ### Automatic Daily Backups
 
 1. Open **Settings → Backup & Restore** and turn on **Automatic daily backup**.
-2. Choose a writable destination in the Android folder picker. The app saves each daily `.json` snapshot in a **Baly Groceries Tracker Backups** subfolder.
-3. Use **Maximum backups to keep** to change the default of **7**. After a successful save, the app removes the oldest automatic backups above the limit in that subfolder. Older automatic `.db` files count toward the same limit.
+2. Choose a writable destination in the Android folder picker. The app saves each daily `.json` snapshot in a **ShelfTally Backups** subfolder.
+3. Use **Maximum backups to keep** to change the default of **7**. After a successful save, the app removes the oldest automatic backups above the limit in that subfolder. ShelfTally rotates only its own automatic backups.
 
 Android may delay a scheduled backup. Choose the folder again if you move it or revoke the app's access. To restore a snapshot, choose **Restore Backup** in the same settings section and select a `.json` backup or a legacy SQLite `.db` file. Manual and automatic JSON backups include nutrition profiles, stock history, shopping items and the usual backed-up preferences. Older backups restore with empty profiles until you add values.
 
@@ -108,49 +105,6 @@ The app is completely free of ads, so you can use it without any annoyance or di
 ### Supports Arabic and English
 
 The app supports both Arabic and English.
-
-## Screenshots
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><b>Home Screen</b></td>
-      <td align="center"><b>Expiry Screen</b></td>
-    </tr>
-    <tr>
-      <td align="center">
-        <img src="assets/screenshots/en/en_not_1080x1920/home_en.png" alt="English home screen" width="260">
-      </td>
-      <td align="center">
-        <img src="assets/screenshots/en/en_not_1080x1920/expiry_en.png" alt="English expiry screen" width="260">
-      </td>
-    </tr>
-    <tr>
-      <td align="center"><b>Shopping List</b></td>
-      <td align="center"><b>Edit Item</b></td>
-    </tr>
-    <tr>
-      <td align="center">
-        <img src="assets/screenshots/en/en_not_1080x1920/shopping_list_en.png" alt="English shopping list screen" width="260">
-      </td>
-      <td align="center">
-        <img src="assets/screenshots/en/en_not_1080x1920/edit_item_en.png" alt="English edit item screen" width="260">
-      </td>
-    </tr>
-    <tr>
-      <td align="center"><b>Share Item Details</b></td>
-      <td align="center"><b>Share Shopping List</b></td>
-    </tr>
-    <tr>
-      <td align="center">
-        <img src="assets/screenshots/en/share_item_details_en.png" alt="English share item details screen" width="260">
-      </td>
-      <td align="center">
-        <img src="assets/screenshots/en/share_shopping_list_en.png" alt="English share shopping list screen" width="260">
-      </td>
-    </tr>
-  </table>
-</div>
 
 ## Building from Source
 
@@ -173,7 +127,7 @@ The app supports both Arabic and English.
 Clone the repository and download the project dependencies:
 
 ```bash
-git clone https://github.com/rw-account/baly_groceries_tracker.git
+git clone https://github.com/amanfucci/baly_groceries_tracker.git
 cd baly_groceries_tracker
 flutter pub get
 ```
@@ -206,7 +160,7 @@ build/app/outputs/flutter-apk/app-release.apk
 
 #### Signed Release Build
 
-Suitable for creating an official release signed with your own **Keystore (.jks)**, whether you plan to publish it on an app store or distribute it yourself.
+Suitable for creating a ShelfTally build signed with your own **Keystore (.jks)**, whether you plan to publish it on an app store or distribute it yourself.
 
 1. Copy the signing configuration template:
 
@@ -243,6 +197,7 @@ To help keep the review process smooth, please keep pull requests focused and in
 - Regenerate localization and other generated files if you updated their source files:
 
   ```bash
+  flutter gen-l10n
   dart run build_runner build
   ```
 
@@ -250,8 +205,13 @@ To help keep the review process smooth, please keep pull requests focused and in
 
 ---
 
+## AI assistance
+
+The maintainer requested a distinct ShelfTally identity, Android application
+ID and icon. Codex updated the app, packaging, branding assets and documentation.
+
 ## License & Trademark
 
 This modified downstream source is licensed under the [GNU Affero General Public License, version 3](LICENSE) (AGPL-3.0-only) as of 2026-12-21. The inherited upstream source remains available under its original [MIT license and copyright notice](licenses/MIT.txt). The bundled Tajawal fonts retain their separate [SIL Open Font License 1.1](fonts/Tajawal/OFL.txt) terms.
 
-The downstream AGPL grant covers code. Use of the original Baly application name, logo, icon, and other branding assets is governed by the [upstream trademark policy](TRADEMARK.md).
+The AGPL grant covers ShelfTally’s source code. The original Baly Groceries Tracker name, logo, icon, and other branding assets are governed by the [upstream trademark policy](TRADEMARK.md).

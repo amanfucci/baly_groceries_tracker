@@ -156,7 +156,7 @@
     "description": "Status label for urgent items in summary bar"
   },
 
-  "appTitle": "Baly Groceries Tracker",
+  "appTitle": "ShelfTally",
   "@appTitle": {
     "description": "App title shown in the home app bar"
   },
@@ -1169,7 +1169,7 @@
     "description": "Button text to remove battery restrictions in the battery dialog"
   },
 
-  "batterySnackBarError": "تعذر فتح الإعدادات تلقائيًا. لضمان ظهور الاشعارات التذكيرية يرجى الذهاب إلى الإعدادات > التطبيقات > تطبيقنا > البطارية > السماح بالتشغيل في الخلفية",
+  "batterySnackBarError": "تعذر فتح الإعدادات تلقائيًا. لضمان ظهور الاشعارات التذكيرية يرجى الذهاب إلى الإعدادات > التطبيقات > ShelfTally > البطارية > السماح بالتشغيل في الخلفية",
   "@batterySnackBarError": {
     "description": "Error snackbar when battery settings can't be opened"
   },
