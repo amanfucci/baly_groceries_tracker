@@ -1,7 +1,8 @@
 <div dir="rtl">
 
-# Baly Groceries Tracker
-<br>
+# ShelfTally
+
+<img src="assets/icons/icon.png" alt="أيقونة ShelfTally" width="96">
 
 [![License](https://img.shields.io/badge/license-AGPL%20v3-4CAF50.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](android/)
@@ -25,28 +26,22 @@
 
 مثالي للعائلات ولكل من يسعى لحياة أفضل وأكثر تنظيمًا.
 
-## إصدار الشيفرة المصدرية للمشروع المتفرع
+## تاريخ المشروع
 
-يجمع الإصدار 1.2.0 بين مواقع التخزين وتوقعات النفاد والنسخ الاحتياطي
-المجدول وملفات التغذية والنسخ والاستعادة بتنسيق JSON. تتوفر الشيفرة
-المصدرية ضمن [إصدارات المشروع المتفرع](https://github.com/amanfucci/baly_groceries_tracker/releases).
-راجع [سياسة العلامة التجارية](TRADEMARK.md) لمعرفة شروط توزيع نسخة أندرويد معدّلة.
+ShelfTally تطبيق أندرويد مستقل مبني على
+[Baly Groceries Tracker](https://github.com/rw-account/baly_groceries_tracker)
+لرامي وهيب. معرّف التطبيق هو `io.github.amanfucci.shelftally`.
 
-## تنزيل التطبيق الأصلي
+نُشر [الإصدار المصدري 1.2.0](https://github.com/amanfucci/baly_groceries_tracker/releases/tag/v1.2.0)
+قبل اعتماد اسم ShelfTally. يجمع هذا الإصدار بين مواقع التخزين وتوقعات النفاد
+والنسخ الاحتياطي المجدول وملفات التغذية والنسخ والاستعادة بتنسيق JSON.
 
-روابط التنزيل أدناه تخص التطبيق الأصلي.
+### نقل المخزون إلى ShelfTally
 
-<div align="center">
-  <a href="https://baly-groceries-tracker.ar.uptodown.com/android">
-    <img src="https://stc.utdstc.com/img/mediakit/download-gio-big.png" alt="Get it on Uptodown" height="49">
-  </a><br><br>
-  <a href="https://f-droid.org/ar/packages/com.baly_groceries_tracker.app/">
-    <img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="70">
-  </a><br><br>
-  <a href="https://github.com/rw-account/baly_groceries_tracker/releases/latest">
-    <img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="70">
-  </a>
-</div>
+صدّر نسخة احتياطية من التطبيق الأصلي. ثبّت ShelfTally إلى جانبه، ثم افتح
+**الإعدادات ← النسخ الاحتياطي والاستعادة ← استعادة نسخة احتياطية**
+واستورد ملف JSON أو ملف SQLite قديمًا. يحتفظ كل تطبيق ببياناته ونسخه
+المجدولة. اختر مجلدًا في ShelfTally لتفعيل النسخ الاحتياطي التلقائي فيه.
 
 ## الميزات الرئيسية
 
@@ -94,8 +89,8 @@
 ### النسخ الاحتياطي اليومي التلقائي
 
 1. افتح **الإعدادات ← النسخ الاحتياطي والاستعادة**، ثم فعّل **النسخ الاحتياطي اليومي التلقائي**.
-2. اختر مجلدًا يمكن الكتابة فيه من منتقي المجلدات في أندرويد. يحفظ التطبيق ملفات `.json` اليومية في مجلد فرعي باسم **Baly Groceries Tracker Backups**.
-3. غيّر **الحد الأقصى للنسخ المحفوظة** إذا أردت الاحتفاظ بعدد غير **٧**. بعد حفظ نسخة بنجاح، يحذف التطبيق أقدم النسخ التلقائية التي تتجاوز الحد داخل ذلك المجلد الفرعي.
+2. اختر مجلدًا يمكن الكتابة فيه من منتقي المجلدات في أندرويد. يحفظ التطبيق ملفات `.json` اليومية في مجلد فرعي باسم **ShelfTally Backups**.
+3. غيّر **الحد الأقصى للنسخ المحفوظة** إذا أردت الاحتفاظ بعدد غير **٧**. بعد حفظ نسخة بنجاح، يحذف التطبيق أقدم النسخ التلقائية التي تتجاوز الحد من نسخه الخاصة داخل ذلك المجلد الفرعي.
 
 قد يؤخّر أندرويد النسخ المجدول. اختر المجلد مجددًا إذا نقلته أو ألغيت إذن الوصول إليه. لاستعادة نسخة، اختر **استعادة نسخة احتياطية** من القسم نفسه وحدد نسخة `.json` أو ملف SQLite قديمًا بامتداد `.db`. تتضمن نسخ JSON الملفات الغذائية وسجل المخزون وقائمة التسوق والإعدادات المحفوظة.
 
@@ -110,51 +105,6 @@
 ### يدعم العربية والإنجليزية
 
 يدعم التطبيق اللغتين العربية والإنجليزية.
-
-## لقطات الشاشة
-
-<br>
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><b>الرئيسية</b></td>
-      <td align="center"><b>شاشة النفاد</b></td>
-    </tr>
-    <tr>
-      <td align="center">
-        <img src="assets/screenshots/ar/ar_not_1080x1920/home_ar.png" alt="Arabic home screen" width="260">
-      </td>
-      <td align="center">
-        <img src="assets/screenshots/ar/ar_not_1080x1920/expiry_ar.png" alt="Arabic expiry screen" width="260">
-      </td>
-    </tr>
-    <tr>
-      <td align="center"><b>قائمة الشراء</b></td>
-      <td align="center"><b>تعديل المادة</b></td>
-    </tr>
-    <tr>
-      <td align="center">
-        <img src="assets/screenshots/ar/ar_not_1080x1920/shopping_list_ar.png" alt="Arabic shopping list screen" width="260">
-      </td>
-      <td align="center">
-        <img src="assets/screenshots/ar/ar_not_1080x1920/edit_item_ar.png" alt="Arabic edit item screen" width="260">
-      </td>
-    </tr>
-    <tr>
-      <td align="center"><b>مشاركة تفاصيل المواد</b></td>
-      <td align="center"><b>مشاركة قائمة الشراء</b></td>
-    </tr>
-    <tr>
-      <td align="center">
-        <img src="assets/screenshots/ar/share_item_details_ar.png" alt="Arabic share item details screen" width="260">
-      </td>
-      <td align="center">
-        <img src="assets/screenshots/ar/share_shopping_list_ar.png" alt="Arabic share shopping list screen" width="260">
-      </td>
-    </tr>
-  </table>
-</div>
 
 ## روابط إضافية
 

@@ -17,7 +17,7 @@ plugins {
 }
 
 android {
-    namespace = "com.baly_groceries_tracker.app"
+    namespace = "io.github.amanfucci.shelftally"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -33,7 +33,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.baly_groceries_tracker.app"
+        applicationId = "io.github.amanfucci.shelftally"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

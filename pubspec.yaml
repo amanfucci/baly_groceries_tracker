@@ -1,5 +1,5 @@
 name: baly_groceries_tracker
-description: "Baly Groceries Tracker App"
+description: "ShelfTally grocery inventory and shopping list"
 publish_to: 'none'
 version: 1.2.0+207
 
@@ -83,17 +83,17 @@ flutter:
 flutter_launcher_icons:
   android: true
   image_path: "assets/icons/icon.png"
-  adaptive_icon_background: "#01071B"
-  adaptive_icon_foreground: "assets/icons/icon.png"
+  adaptive_icon_background: "#261837"
+  adaptive_icon_foreground: "assets/icons/splash_icon.png"
 
 flutter_native_splash:
-  color: "#01071B"
+  color: "#261837"
   image: assets/icons/splash_icon.png
 
   android: true
-  ios: true
+  ios: false
   web: false
 
   android_12:
     image: assets/icons/splash_icon.png
-    color: "#01071B"
+    color: "#261837"

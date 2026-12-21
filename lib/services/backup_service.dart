@@ -29,7 +29,7 @@ class BackupService {
 
   static Future<Directory> createSnapshot() async {
     final cache = await getTemporaryDirectory();
-    final directory = await cache.createTemp('baly_backup_');
+    final directory = await cache.createTemp('shelftally_backup_');
     try {
       final storage = StorageService();
       final database = _databaseFile(directory);
@@ -75,7 +75,7 @@ class BackupService {
       final filePath = await FlutterFileDialog.saveFile(
         params: SaveFileDialogParams(
           sourceFilePath: snapshotPath(directory),
-          fileName: 'baly_groceries_tracker_backup_$timestamp.json',
+          fileName: 'shelftally_backup_$timestamp.json',
           mimeTypesFilter: ['application/json'],
         ),
       );
@@ -130,7 +130,7 @@ class BackupService {
 
       if (!await _isSQLite(selectedFile)) {
         final cache = await getTemporaryDirectory();
-        importDirectory = await cache.createTemp('baly_restore_');
+        importDirectory = await cache.createTemp('shelftally_restore_');
         final destination = _databaseFile(importDirectory);
         try {
           await storage.importBackupJson(

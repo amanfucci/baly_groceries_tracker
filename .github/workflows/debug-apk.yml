@@ -1,4 +1,4 @@
-name: Build debug APK
+name: Build ShelfTally debug APK
 
 on:
   push:
@@ -49,14 +49,14 @@ jobs:
       - name: Run tests
         run: flutter test --no-pub
 
-      - name: Build debug APK
+      - name: Build ShelfTally debug APK
         run: flutter build apk --debug
 
       - name: Upload debug APK
         if: github.repository == 'rw-account/baly_groceries_tracker'
         uses: actions/upload-artifact@v7
         with:
-          name: baly-groceries-tracker-debug
+          name: shelftally-debug
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 14

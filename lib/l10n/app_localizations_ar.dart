@@ -94,7 +94,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusUrgent => 'عاجل';
 
   @override
-  String get appTitle => 'Baly Groceries Tracker';
+  String get appTitle => 'ShelfTally';
 
   @override
   String get aboutLabel => 'عن التطبيق';
@@ -704,7 +704,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get batterySnackBarError =>
-      'تعذر فتح الإعدادات تلقائيًا. لضمان ظهور الاشعارات التذكيرية يرجى الذهاب إلى الإعدادات > التطبيقات > تطبيقنا > البطارية > السماح بالتشغيل في الخلفية';
+      'تعذر فتح الإعدادات تلقائيًا. لضمان ظهور الاشعارات التذكيرية يرجى الذهاب إلى الإعدادات > التطبيقات > ShelfTally > البطارية > السماح بالتشغيل في الخلفية';
 
   @override
   String get notificationChannelName => 'الملخص اليومي';

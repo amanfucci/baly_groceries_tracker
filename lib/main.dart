@@ -53,19 +53,19 @@ Future<void> main() async {
         storageServiceProvider.overrideWithValue(storage),
         appStateNotifierProvider.overrideWithValue(appState),
       ],
-      child: const BalyGroceriesTrackerApp(),
+      child: const ShelfTallyApp(),
     ),
   );
 }
 
-class BalyGroceriesTrackerApp extends ConsumerStatefulWidget {
-  const BalyGroceriesTrackerApp({super.key});
+class ShelfTallyApp extends ConsumerStatefulWidget {
+  const ShelfTallyApp({super.key});
 
   @override
-  ConsumerState<BalyGroceriesTrackerApp> createState() => _BalyGroceriesTrackerAppState();
+  ConsumerState<ShelfTallyApp> createState() => _ShelfTallyAppState();
 }
 
-class _BalyGroceriesTrackerAppState extends ConsumerState<BalyGroceriesTrackerApp>
+class _ShelfTallyAppState extends ConsumerState<ShelfTallyApp>
     with WidgetsBindingObserver {
 
   @override
@@ -92,7 +92,7 @@ class _BalyGroceriesTrackerAppState extends ConsumerState<BalyGroceriesTrackerAp
     final locale = ref.watch(localeProvider);
 
     return MaterialApp.router(
-      title: 'Baly Groceries Tracker',
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
       darkTheme: AppTheme.dark,

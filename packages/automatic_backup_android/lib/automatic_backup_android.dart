@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 
 class AutomaticBackupAndroid {
   static const _channel = MethodChannel(
-    'com.baly_groceries_tracker.app/automatic_backup',
+    'io.github.amanfucci.shelftally/automatic_backup',
   );
 
   static Future<Map<String, String>?> pickFolder() =>

@@ -20,3 +20,11 @@ Verified repository snapshot on 2026-12-03. The feature tip identifies the sourc
 - Prior workspace checks exercised older SQLite snapshots, nutrition estimates and navigation, JSON round trips and restore using desktop SQLite plus a mocked picker, and mixed-format rotation using a simulated Android document provider. These are historical local reports, with no claimed hardware test.
 - The English and Arabic READMEs identify the tagged fork source separately from the upstream app downloads. Earlier handoff notes mention unpublished screenshots. This release candidate uses tracked assets.
 - The local APK build had previously hit workspace disk limits. GitHub Actions subsequently produced APKs. Physical-device behavior and distribution prerequisites remain open in [TASKS.md](TASKS.md).
+
+## ShelfTally rebrand
+
+The rebrand branch is based on the earlier v1.2.0 source release
+(`304d46e68f0f3983fff1fdab71bfe785307faaf0`). Its distinct app ID is
+`io.github.amanfucci.shelftally`. It replaces upstream-branded distribution
+graphics and removes old store screenshots from the current product material.
+Cross-app migration uses manual export and restore.
